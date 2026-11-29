@@ -3,7 +3,9 @@
   "private": true,
   "packageManager": "bun@1.4.4",
   "workspaces": {
-    "packages": ["packages/runtimes/docs"],
+    "packages": [
+      "packages/runtimes/docs"
+    ],
     "catalog": {
       "@astrojs/check": "0.9.12",
       "@astrojs/react": "7.1.9",
