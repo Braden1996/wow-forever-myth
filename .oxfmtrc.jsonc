@@ -1,3 +1,7 @@
 {
-  "ignorePatterns": ["dist/**"],
+  "ignorePatterns": [
+    "dist/**",
+    // Sergeant's frozen installer requires its own layout for workspaces.packages.
+    "package.json",
+  ],
 }
