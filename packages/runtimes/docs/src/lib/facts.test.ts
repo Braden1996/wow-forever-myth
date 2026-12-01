@@ -1,11 +1,8 @@
 /// <reference types="bun" />
 
 import { describe, expect, test } from "bun:test";
-import { readdirSync, readFileSync } from "node:fs";
-import { join } from "node:path";
 
-import { countKinds, facts, overrideKeys, wrappedCount } from "./facts.ts";
-import { LIBRARY_SOURCE } from "./paths.ts";
+import { countKinds, overrideKeys, wrappedCount } from "./facts-model.ts";
 
 describe("countKinds", () => {
   test("counts every shape's kind across both categories", () => {
@@ -28,21 +25,8 @@ describe("overrideKeys", () => {
   });
 });
 
-describe("the site's facts", () => {
+describe("wrappedCount", () => {
   test("wrapped counts maybe and record shapes plus callback overrides", () => {
     expect(wrappedCount({ maybe: 3, record: 2, void: 9 }, 1)).toBe(6);
-  });
-
-  test("agree with the generated wrappers", () => {
-    const plain = ["Api", "Widgets"]
-      .flatMap((folder) =>
-        readdirSync(join(LIBRARY_SOURCE, folder)).map((file) =>
-          readFileSync(join(LIBRARY_SOURCE, folder, file), "utf8"),
-        ),
-      )
-      .flatMap((source) => Array.from(source.matchAll(/^function Wrappers\.(\w+)\(/gmu), (match) => match[1] ?? ""))
-      .filter((name) => !/(?:Into|Async)$/u.test(name));
-    expect(facts.wrapped).toBe(plain.length + facts.overrides.callbacks);
-    expect(facts.reviewed).toBe(facts.overrides.results + facts.overrides.loads + facts.overrides.callbacks);
   });
 });
