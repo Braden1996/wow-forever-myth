@@ -82,6 +82,21 @@
         ".github/banner.svg",
       ],
     },
+    "docs-facts": {
+      "run": ["bun", "run", "packages/runtimes/docs/scripts/check-facts.effect.ts"],
+      "cache": false,
+      "inputs": [
+        "packages/runtimes/docs/scripts/check-facts.effect.ts",
+        "packages/runtimes/docs/src/lib/facts-model.ts",
+        "packages/runtimes/docs/src/lib/facts.ts",
+        "packages/runtimes/docs/src/lib/paths.ts",
+        "packages/libraries/luau/pure/generator/src/overrides/**",
+        "packages/libraries/luau/wow/forever-myth/src/Api/**",
+        "packages/libraries/luau/wow/forever-myth/src/Widgets/**",
+        "luau_packages/wow-types/api-shapes.json",
+      ],
+      "tools": ["bun"],
+    },
     "bundle-specs": {
       "run": ["lune", "run", "packages/runtimes/cli/src/test.effect", "${@wow-forever-myth/wow-bundle:build}"],
       "cache": false,
