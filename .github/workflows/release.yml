@@ -28,7 +28,7 @@ jobs:
           seal-sysctl: "true"
       - uses: Braden1996/sergeant-releases/actions/setup-luau@v0.18.3 # zizmor: ignore[unpinned-uses] -- Sergeant 0.18.3 release action
         with:
-          woof-version: v0.3.3
+          woof-version: v0.3.4
           luau-ast: "true"
       - uses: ./.github/actions/setup-workspace
       - uses: Braden1996/sergeant-releases/actions/ci@v0.18.3 # zizmor: ignore[unpinned-uses] -- Sergeant 0.18.3 release action
@@ -51,7 +51,7 @@ jobs:
           version: v0.18.3
       - uses: Braden1996/sergeant-releases/actions/setup-luau@v0.18.3 # zizmor: ignore[unpinned-uses] -- Sergeant 0.18.3 release action
         with:
-          woof-version: v0.3.3
+          woof-version: v0.3.4
       - uses: Braden1996/sergeant-releases/actions/release-woof@v0.18.3 # zizmor: ignore[unpinned-uses] -- Sergeant 0.18.3 release action
         with:
           extra-artifacts: dist/ForeverMyth.lua
