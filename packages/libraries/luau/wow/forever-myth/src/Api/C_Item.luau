@@ -1,9 +1,8 @@
 --!strict
-local Maybe = require("@truemyth/Maybe")
-local Task = require("@truemyth/Task")
-
 local Loads = require("../Runtime/Loads")
+local Maybe = require("@truemyth/Maybe")
 local Reuse = require("../Runtime/Reuse")
+local Task = require("@truemyth/Task")
 
 type Maybe<T> = Maybe.Maybe<T>
 type Task<T, E> = Task.Task<T, E>

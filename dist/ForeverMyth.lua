@@ -10183,10 +10183,10 @@ do
     end
     do
         local function __modImpl()
-            local Maybe = __DARKLUA_BUNDLE_MODULES.b()
-            local Task = __DARKLUA_BUNDLE_MODULES.e()
             local Loads = __DARKLUA_BUNDLE_MODULES.aO()
+            local Maybe = __DARKLUA_BUNDLE_MODULES.b()
             local Reuse = __DARKLUA_BUNDLE_MODULES.f()
+            local Task = __DARKLUA_BUNDLE_MODULES.e()
             local Wrappers = {}
 
             function Wrappers.CanItemTransmogAppearance(itemLoc)
@@ -15651,10 +15651,10 @@ do
     end
     do
         local function __modImpl()
-            local Maybe = __DARKLUA_BUNDLE_MODULES.b()
-            local Task = __DARKLUA_BUNDLE_MODULES.e()
             local Loads = __DARKLUA_BUNDLE_MODULES.aO()
+            local Maybe = __DARKLUA_BUNDLE_MODULES.b()
             local Reuse = __DARKLUA_BUNDLE_MODULES.f()
+            local Task = __DARKLUA_BUNDLE_MODULES.e()
             local Wrappers = {}
 
             function Wrappers.GetAbandonQuestItems()

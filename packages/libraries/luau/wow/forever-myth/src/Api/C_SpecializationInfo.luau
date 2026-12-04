@@ -1,7 +1,6 @@
 --!strict
 local Maybe = require("@truemyth/Maybe")
 local Result = require("@truemyth/Result")
-
 local Reuse = require("../Runtime/Reuse")
 
 type Maybe<T> = Maybe.Maybe<T>

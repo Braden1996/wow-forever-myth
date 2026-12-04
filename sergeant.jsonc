@@ -36,9 +36,6 @@
     },
   },
   "manager": "bun",
-  "typescript": {
-    "tsconfig": "repo",
-  },
   "cache": {
     "untrackable": "degrade",
   },
