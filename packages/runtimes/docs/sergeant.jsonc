@@ -6,7 +6,10 @@
     "packages/libraries/luau/pure/generator/src/overrides/**",
     "README.md",
     "CHANGELOG.md",
-    "luau_packages/**",
+    "luau_packages/wow-types/api-shapes.json",
+    "luau_packages/wow-types/luau-lsp.settings.json",
+    "luau_packages/wow-types/wow-forever.d.luau",
+    "luau_packages/truemyth/src/**",
   ],
   "tools": ["luau-ast"],
 }
