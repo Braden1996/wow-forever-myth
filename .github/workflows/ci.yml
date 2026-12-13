@@ -22,11 +22,11 @@ jobs:
         with:
           fetch-depth: 0
           persist-credentials: false
-      - uses: Braden1996/sergeant-releases/actions/setup@v0.25.3 # zizmor: ignore[unpinned-uses] -- Sergeant 0.25.3 release action
+      - uses: Braden1996/sergeant-releases/actions/setup@v0.25.4 # zizmor: ignore[unpinned-uses] -- Sergeant 0.25.4 release action
         with:
           seal-sysctl: "true"
-      - uses: Braden1996/sergeant-releases/actions/setup-luau@v0.25.3 # zizmor: ignore[unpinned-uses] -- Sergeant 0.25.3 release action
+      - uses: Braden1996/sergeant-releases/actions/setup-luau@v0.25.4 # zizmor: ignore[unpinned-uses] -- Sergeant 0.25.4 release action
         with:
           luau-ast: "true"
       - uses: ./.github/actions/setup-workspace
-      - uses: Braden1996/sergeant-releases/actions/ci@v0.25.3 # zizmor: ignore[unpinned-uses] -- Sergeant 0.25.3 release action
+      - uses: Braden1996/sergeant-releases/actions/ci@v0.25.4 # zizmor: ignore[unpinned-uses] -- Sergeant 0.25.4 release action
