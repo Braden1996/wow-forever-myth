@@ -30,6 +30,9 @@ jobs:
       - uses: ./.github/actions/setup-workspace
       - run: sgt --no-daemon install --frozen
       - uses: Braden1996/sergeant-releases/actions/deploy-astro-pages@v0.27.0 # zizmor: ignore[unpinned-uses] -- Sergeant 0.27.0 release action
+        # Sergeant 0.27.0 counts shared RSS once per Linux thread during Astro builds.
+        env:
+          SGT_CHILD_MEMORY_LIMIT: "off"
         with:
           unit: "@wow-forever-myth/docs"
 
