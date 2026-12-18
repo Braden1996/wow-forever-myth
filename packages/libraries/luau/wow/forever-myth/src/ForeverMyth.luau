@@ -17,7 +17,7 @@ export type Task<T, E> = Task.Task<T, E>
 export type EventReader<E, T> = Events.Reader<E, T>
 
 return {
-	version = "0.6.0",
+	version = "0.6.1",
 	Api = Api,
 	Widgets = Widgets,
 	Combat = Combat,

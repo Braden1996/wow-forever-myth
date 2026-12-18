@@ -5,6 +5,12 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [0.6.1] - 2026-12-18
+
+### Changed
+
+- Use True Myth 0.2.1 and WoW Forever types 0.7.2. Build with Woof 0.3.6 and Sergeant 0.27.1 under the default Linux memory limit.
+
 ## [0.6.0] - 2026-11-27
 
 ### Added

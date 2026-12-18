@@ -1,8 +1,8 @@
 import react from "@astrojs/react";
 import starlight from "@astrojs/starlight";
 import { defineConfig } from "astro/config";
-import starlightLuau from "starlight-luau";
-import starlightWarcraft from "starlight-warcraft";
+import { starlightLuau } from "starlight-luau";
+import { starlightWarcraft } from "starlight-warcraft";
 
 import { BASE } from "./src/lib/base.ts";
 

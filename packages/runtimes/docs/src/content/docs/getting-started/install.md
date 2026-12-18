@@ -42,7 +42,7 @@ downloads `wow-forever-myth` together with its pinned `luau-true-myth` and `wow-
 
 ```toml
 [dependencies]
-forevermyth = { github = "Braden1996/wow-forever-myth", tag = "v0.6.0", asset = "wow-forever-myth-0.6.0.zip" }
+forevermyth = { github = "Braden1996/wow-forever-myth", tag = "v0.6.1", asset = "wow-forever-myth-0.6.1.zip" }
 ```
 
 Then require only what you use (`local C_Item = require("@forevermyth/Api/C_Item")`) or everything at once through
