@@ -21,18 +21,15 @@ jobs:
         with:
           fetch-depth: 0
           persist-credentials: false
-      - uses: Braden1996/sergeant-releases/actions/setup@v0.27.0 # zizmor: ignore[unpinned-uses] -- Sergeant 0.27.0 release action
+      - uses: Braden1996/sergeant-releases/actions/setup@v0.27.1 # zizmor: ignore[unpinned-uses] -- Sergeant 0.27.1 release action
         with:
           seal-sysctl: "true"
-      - uses: Braden1996/sergeant-releases/actions/setup-luau@v0.27.0 # zizmor: ignore[unpinned-uses] -- Sergeant 0.27.0 release action
+      - uses: Braden1996/sergeant-releases/actions/setup-luau@v0.27.1 # zizmor: ignore[unpinned-uses] -- Sergeant 0.27.1 release action
         with:
           luau-ast: "true"
       - uses: ./.github/actions/setup-workspace
       - run: sgt --no-daemon install --frozen
-      - uses: Braden1996/sergeant-releases/actions/deploy-astro-pages@v0.27.0 # zizmor: ignore[unpinned-uses] -- Sergeant 0.27.0 release action
-        # Sergeant 0.27.0 counts shared RSS once per Linux thread during Astro builds.
-        env:
-          SGT_CHILD_MEMORY_LIMIT: "off"
+      - uses: Braden1996/sergeant-releases/actions/deploy-astro-pages@v0.27.1 # zizmor: ignore[unpinned-uses] -- Sergeant 0.27.1 release action
         with:
           unit: "@wow-forever-myth/docs"
 
