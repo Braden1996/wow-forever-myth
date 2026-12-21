@@ -27,6 +27,7 @@
   "commands": {
     "generate": {
       "run": ["lune", "run", "packages/runtimes/cli/src/main"],
+      "tools": ["sgt"],
     },
     "banner": {
       "run": ["lune", "run", "packages/runtimes/cli/src/banner.effect"],
@@ -42,61 +43,46 @@
   "check": {
     "fresh": {
       "run": ["lune", "run", "packages/runtimes/cli/src/main", "--check"],
-      "cache": false,
-      "inputs": [
-        "packages/runtimes/cli/src/main.luau",
-        "packages/libraries/luau/pure/generator/src/**",
-        "packages/libraries/luau/wow/forever-myth/src/Api/**",
-        "packages/libraries/luau/wow/forever-myth/src/Widgets/**",
-        "packages/libraries/luau/wow/forever-myth/src/ApiIndex.luau",
-        "packages/libraries/luau/wow/forever-myth/src/WidgetIndex.luau",
-        "luau_packages/wow-types/api-shapes.json",
-        ".editorconfig",
-      ],
-      "tools": ["sgt"],
+      "mode": "live",
+      "tools": ["lune", "sgt"],
     },
     "fixtures": {
       "run": ["lune", "run", "packages/runtimes/cli/src/fixtures.effect"],
-      "cache": false,
       "inputs": [
-        "packages/runtimes/cli/src/fixtures.effect.luau",
-        "packages/libraries/luau/wow/forever-myth/src/**",
-        "tests/pass/**",
-        "tests/fail/**",
+        { "deps": "packages/runtimes/cli/src/fixtures.effect.luau" },
+        { "deps": "tests/{pass,fail}/**" },
         ".luaurc",
         "luau_packages/truemyth/src/**",
         "luau_packages/wow-types/wow-forever.d.luau",
       ],
-      "tools": ["luau-lsp"],
+      "tools": ["lune", "luau-lsp"],
     },
     "banner-fresh": {
       "run": ["lune", "run", "packages/runtimes/cli/src/banner.effect", "--check"],
-      "cache": false,
       "inputs": [
-        "packages/runtimes/cli/src/banner.effect.luau",
-        "packages/libraries/luau/pure/generator/src/**",
+        { "deps": "packages/runtimes/cli/src/banner.effect.luau" },
         "luau_packages/wow-types/api-shapes.json",
         ".github/banner.svg",
       ],
+      "tools": ["lune"],
     },
     "bundle-specs": {
       "run": ["lune", "run", "packages/runtimes/cli/src/test.effect", "${@wow-forever-myth/wow-bundle:build}"],
-      "cache": false,
       "inputs": [
-        "packages/runtimes/cli/src/**",
-        "packages/libraries/luau/pure/generator/src/**",
+        { "deps": "packages/runtimes/cli/src/test.effect.luau" },
+        { "deps": "tests/spec/**" },
         "packages/libraries/luau/wow/forever-myth/src/ForeverMyth.luau",
-        "tests/spec/**",
         "luau_packages/wow-types/api-shapes.json",
         "LICENSE",
         "luau_packages/truemyth/LICENSE",
         "dist/ForeverMyth.lua",
       ],
+      "tools": ["lune"],
     },
     "luajit-smoke": {
       "run": ["luajit", "tests/lua51/run.lua", "dist/ForeverMyth.lua"],
-      "cache": false,
       "inputs": ["tests/lua51/run.lua", "dist/ForeverMyth.lua"],
+      "tools": ["luajit"],
     },
   },
 }

@@ -12,11 +12,13 @@ local Results = require("../../../../packages/libraries/luau/pure/generator/src/
 
 local SHAPES = "luau_packages/wow-types/api-shapes.json"
 local TARGET = "packages/libraries/luau/wow/forever-myth/src"
-local SCRATCH = ".build/generation"
+local SGT = process.env.SGT_EXECUTABLE or "sgt"
+local check = process.args[1] == "--check"
+local BUILD = process.env.SGT_CHECK_TMP or ".build"
+local SCRATCH = BUILD .. "/generation"
 local GENERATED = "packages/wrappers/src"
 local FOLDERS: { Plan.Folder } = { "Api", "Widgets" }
 local INDEX: { [Plan.Folder]: string } = { Api = "ApiIndex.luau", Widgets = "WidgetIndex.luau" }
-local check = process.args[1] == "--check"
 
 local function fail(message: string): never
 	print("FAIL " .. message)
@@ -25,7 +27,7 @@ local function fail(message: string): never
 end
 
 local function formatGenerated()
-	local result = process.exec("sgt", { "--no-daemon", "fmt", GENERATED }, { cwd = SCRATCH, stdin = "" })
+	local result = process.exec(SGT, { "--no-daemon", "fmt", GENERATED }, { cwd = SCRATCH, stdin = "" })
 	if not result.ok then
 		fail("formatting generated wrappers:\n" .. result.stdout .. result.stderr)
 	end
@@ -107,8 +109,8 @@ if #problems > 0 then
 end
 local plan = Plan.build(shapes, overrides)
 
-if not fs.isDir(".build") then
-	fs.writeDir(".build")
+if not fs.isDir(BUILD) then
+	fs.writeDir(BUILD)
 end
 resetDir(SCRATCH)
 fs.writeFile(SCRATCH .. "/sergeant.jsonc", [[{"plugins":["luau"],"packages":["packages/*"]}]])
