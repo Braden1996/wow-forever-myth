@@ -3,8 +3,8 @@ local fs = require("@lune/fs")
 local luau = require("@lune/luau")
 
 local Callbacks = require("../../packages/libraries/luau/pure/generator/src/overrides/Callbacks")
-local Fakes = require("../../packages/runtimes/cli/src/support/Fakes")
-local Lib = require("../../packages/runtimes/cli/src/support/Lib")
+local Fakes = require("../../packages/runtimes/cli/src/testing/Fakes")
+local Lib = require("../../packages/runtimes/cli/src/testing/Lib")
 local Loads = require("../../packages/libraries/luau/pure/generator/src/overrides/Loads")
 local OverrideTypes = require("../../packages/libraries/luau/pure/generator/src/OverrideTypes")
 local Results = require("../../packages/libraries/luau/pure/generator/src/overrides/Results")
@@ -65,7 +65,7 @@ end
 local function testResult(lib: Lib.Lib, t: any, world: any, shapes: ShapeFile.ShapeFile, key: string)
 	local override = Results[key]
 	local shape = shapeOf(shapes, key)
-	local target = Fakes.target(lib, key, ShapeFile.isMethodKey(key))
+	local target = Fakes.target(lib, key, shapes.widgetMethods[key] ~= nil)
 	local call: Fakes.Call = { received = {}, returns = {}, count = 0 }
 	local object = Fakes.install(world, target, call)
 	local args = Fakes.arguments(shape)

@@ -1,7 +1,7 @@
 --!strict
 local fs = require("@lune/fs")
 
-local Lib = require("../../packages/runtimes/cli/src/support/Lib")
+local Lib = require("../../packages/runtimes/cli/src/testing/Lib")
 local OverrideTypes = require("../../packages/libraries/luau/pure/generator/src/OverrideTypes")
 local ShapeFile = require("../../packages/libraries/luau/pure/generator/src/ShapeFile")
 local Validate = require("../../packages/libraries/luau/pure/generator/src/Validate")

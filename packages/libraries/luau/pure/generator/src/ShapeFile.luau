@@ -52,8 +52,4 @@ function ShapeFile.lookup(file: ShapeFile, key: string): Shape?
 	return file.functions[key] or file.widgetMethods[key]
 end
 
-function ShapeFile.isMethodKey(key: string): boolean
-	return string.find(key, ":", 1, true) ~= nil
-end
-
 return ShapeFile

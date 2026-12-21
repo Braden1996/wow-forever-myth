@@ -7,9 +7,9 @@ local Callbacks = require("../../../../packages/libraries/luau/pure/generator/sr
 local Loads = require("../../../../packages/libraries/luau/pure/generator/src/overrides/Loads")
 local Results = require("../../../../packages/libraries/luau/pure/generator/src/overrides/Results")
 local Bundle = require("./Bundle")
-local Harness = require("./support/Harness")
-local Lib = require("./support/Lib")
-local World = require("./support/World")
+local Harness = require("./testing/Harness")
+local Lib = require("./testing/Lib")
+local World = require("./testing/World")
 
 local BUNDLE = Bundle.output
 local SPECS = "tests/spec"
