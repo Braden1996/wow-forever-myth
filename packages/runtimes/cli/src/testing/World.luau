@@ -1,9 +1,9 @@
 --!strict
-export type Env = { [string]: any }
+export type Env = { [string]: unknown }
 export type Frame = {
-	scripts: { [string]: (...any) -> () },
+	scripts: { [string]: (...unknown) -> () },
 	events: { [string]: boolean },
-	SetScript: (self: Frame, script: string, handler: (...any) -> ()) -> (),
+	SetScript: (self: Frame, script: string, handler: (...unknown) -> ()) -> (),
 	RegisterEvent: (self: Frame, event: string) -> (),
 	UnregisterEvent: (self: Frame, event: string) -> (),
 }
@@ -12,7 +12,7 @@ export type World = {
 	env: Env,
 	frames: { Frame },
 	set: (path: string, value: unknown) -> (),
-	fire: (event: string, ...any) -> (),
+	fire: (event: string, ...unknown) -> (),
 	advance: (seconds: number) -> (),
 	pendingTimers: () -> number,
 	registered: (event: string) -> boolean,
@@ -22,7 +22,7 @@ type Timer = { at: number, callback: () -> () }
 
 local World = {}
 
-local function pick(source: { [string]: any }, names: { string }): { [string]: any }
+local function pick(source: { [string]: unknown }, names: { string }): { [string]: unknown }
 	local copy = {}
 	for _, name in ipairs(names) do
 		copy[name] = source[name]
@@ -30,8 +30,8 @@ local function pick(source: { [string]: any }, names: { string }): { [string]: a
 	return copy
 end
 
-local function uncheckedLibrary(library: unknown): { [string]: any }
-	return library :: any
+local function uncheckedLibrary(library: unknown): { [string]: unknown }
+	return library :: Env
 end
 
 local function lua51(): Env
@@ -70,7 +70,7 @@ local function newFrame(frames: { Frame }): Frame
 	local frame: Frame = {
 		scripts = {},
 		events = {},
-		SetScript = function(self: Frame, script: string, handler: (...any) -> ())
+		SetScript = function(self: Frame, script: string, handler: (...unknown) -> ())
 			self.scripts[script] = handler
 		end,
 		RegisterEvent = function(self: Frame, event: string)
@@ -94,13 +94,16 @@ function World.new(): World
 	local function set(path: string, value: unknown)
 		local namespace, name = string.match(path, "^([%w_]+)%.([%w_]+)$")
 		if namespace and name then
-			fakes[namespace] = fakes[namespace] or {}
-			fakes[namespace][name] = value
+			local fields = fakes[namespace] or {}
+			assert(type(fields) == "table", "expected a namespace for " .. path)
+			local target = fields :: Env
+			target[name] = value
+			fakes[namespace] = fields
 		else
 			fakes[path] = value
 		end
 	end
-	local function fire(event: string, ...: any)
+	local function fire(event: string, ...: unknown)
 		for _, frame in pairs(frames) do
 			local handler = frame.scripts.OnEvent
 			if frame.events[event] and handler then

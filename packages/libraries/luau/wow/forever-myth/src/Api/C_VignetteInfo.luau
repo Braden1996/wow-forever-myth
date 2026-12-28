@@ -87,7 +87,7 @@ function Wrappers.GetVignettePositionInto(
 	end
 	local fields = Reuse.fields(reuse)
 	fields.vignettePosition = r1
-	fields.vignetteFacing = Reuse.maybe(fields.vignetteFacing, r2)
+	fields.vignetteFacing = Reuse.maybe(reuse.vignetteFacing, r2)
 	return Reuse.just(reuse)
 end
 

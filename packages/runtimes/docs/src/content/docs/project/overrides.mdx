@@ -10,9 +10,9 @@ The documentation describes types, not intent. Three kinds of intent are added b
 
 | File             | Says                                                         | Gives                                   |                     Entries |
 | ---------------- | ------------------------------------------------------------ | --------------------------------------- | --------------------------: |
-| `Results.luau`   | a leading boolean means success; another result is the error | `Fn(...): Result<true or FnSuccess, E>` |   {facts.overrides.results} |
-| `Loads.luau`     | a nil means "not cached yet"; a request fires a load event   | `FnAsync(...): Task<T, LoadFailed>`     |     {facts.overrides.loads} |
-| `Callbacks.luau` | a callback parameter fires exactly once                      | `FnAsync(...): Task<T, never>`          | {facts.overrides.callbacks} |
+| `Results.luau`   | a leading boolean means success; another result is the error | `Fn(...): Result<true or FnSuccess, E>` |   {facts().overrides.results} |
+| `Loads.luau`     | a nil means "not cached yet"; a request fires a load event   | `FnAsync(...): Task<T, LoadFailed>`     |     {facts().overrides.loads} |
+| `Callbacks.luau` | a callback parameter fires exactly once                      | `FnAsync(...): Task<T, never>`          | {facts().overrides.callbacks} |
 
 Every entry has a `why`: the evidence for the meaning, such as the event the game fires or the error strings it
 returns.

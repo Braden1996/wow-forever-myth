@@ -104,9 +104,9 @@ function Wrappers.GetNextActivitiesIncreaseInto(
 	local r1, r2, r3, r4 = C_WeeklyRewards.GetNextActivitiesIncrease(activityTierID, level)
 	local fields = Reuse.fields(reuse)
 	fields.hasSeasonData = r1
-	fields.nextActivityTierID = Reuse.maybe(fields.nextActivityTierID, r2)
-	fields.nextLevel = Reuse.maybe(fields.nextLevel, r3)
-	fields.itemLevel = Reuse.maybe(fields.itemLevel, r4)
+	fields.nextActivityTierID = Reuse.maybe(reuse.nextActivityTierID, r2)
+	fields.nextLevel = Reuse.maybe(reuse.nextLevel, r3)
+	fields.itemLevel = Reuse.maybe(reuse.itemLevel, r4)
 	return reuse
 end
 
@@ -126,8 +126,8 @@ function Wrappers.GetNextMythicPlusIncreaseInto(
 	local r1, r2, r3 = C_WeeklyRewards.GetNextMythicPlusIncrease(mythicPlusLevel)
 	local fields = Reuse.fields(reuse)
 	fields.hasSeasonData = r1
-	fields.nextMythicPlusLevel = Reuse.maybe(fields.nextMythicPlusLevel, r2)
-	fields.itemLevel = Reuse.maybe(fields.itemLevel, r3)
+	fields.nextMythicPlusLevel = Reuse.maybe(reuse.nextMythicPlusLevel, r2)
+	fields.itemLevel = Reuse.maybe(reuse.itemLevel, r3)
 	return reuse
 end
 

@@ -39,8 +39,8 @@ function Wrappers.GetExistingSocketInfoInto(
 ): GetExistingSocketInfoResults
 	local r1, r2, r3 = C_ItemSocketInfo.GetExistingSocketInfo(index)
 	local fields = Reuse.fields(reuse)
-	fields.name = Reuse.maybe(fields.name, r1)
-	fields.icon = Reuse.maybe(fields.icon, r2)
+	fields.name = Reuse.maybe(reuse.name, r1)
+	fields.icon = Reuse.maybe(reuse.icon, r2)
 	fields.gemMatchesSocket = r3
 	return reuse
 end
@@ -65,8 +65,8 @@ end
 function Wrappers.GetNewSocketInfoInto(reuse: GetNewSocketInfoResults, index: number): GetNewSocketInfoResults
 	local r1, r2, r3 = C_ItemSocketInfo.GetNewSocketInfo(index)
 	local fields = Reuse.fields(reuse)
-	fields.name = Reuse.maybe(fields.name, r1)
-	fields.icon = Reuse.maybe(fields.icon, r2)
+	fields.name = Reuse.maybe(reuse.name, r1)
+	fields.icon = Reuse.maybe(reuse.icon, r2)
 	fields.gemMatchesSocket = r3
 	return reuse
 end
@@ -91,8 +91,8 @@ end
 function Wrappers.GetSocketItemInfoInto(reuse: GetSocketItemInfoResults): GetSocketItemInfoResults
 	local r1, r2, r3 = C_ItemSocketInfo.GetSocketItemInfo()
 	local fields = Reuse.fields(reuse)
-	fields.name = Reuse.maybe(fields.name, r1)
-	fields.icon = Reuse.maybe(fields.icon, r2)
+	fields.name = Reuse.maybe(reuse.name, r1)
+	fields.icon = Reuse.maybe(reuse.icon, r2)
 	fields.quality = r3
 	return reuse
 end

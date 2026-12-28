@@ -217,9 +217,9 @@ function Wrappers.GetArenaRewardsInto(reuse: GetArenaRewardsResults, teamSize: n
 	local fields = Reuse.fields(reuse)
 	fields.honor = r1
 	fields.experience = r2
-	fields.itemRewards = Reuse.maybe(fields.itemRewards, r3)
-	fields.currencyRewards = Reuse.maybe(fields.currencyRewards, r4)
-	fields.roleShortageBonus = Reuse.maybe(fields.roleShortageBonus, r5)
+	fields.itemRewards = Reuse.maybe(reuse.itemRewards, r3)
+	fields.currencyRewards = Reuse.maybe(reuse.currencyRewards, r4)
+	fields.roleShortageBonus = Reuse.maybe(reuse.roleShortageBonus, r5)
 	return Reuse.just(reuse)
 end
 
@@ -239,9 +239,9 @@ function Wrappers.GetArenaSkirmishRewardsInto(reuse: GetArenaSkirmishRewardsResu
 	local fields = Reuse.fields(reuse)
 	fields.honor = r1
 	fields.experience = r2
-	fields.itemRewards = Reuse.maybe(fields.itemRewards, r3)
-	fields.currencyRewards = Reuse.maybe(fields.currencyRewards, r4)
-	fields.roleShortageBonus = Reuse.maybe(fields.roleShortageBonus, r5)
+	fields.itemRewards = Reuse.maybe(reuse.itemRewards, r3)
+	fields.currencyRewards = Reuse.maybe(reuse.currencyRewards, r4)
+	fields.roleShortageBonus = Reuse.maybe(reuse.roleShortageBonus, r5)
 	return reuse
 end
 
@@ -277,8 +277,8 @@ function Wrappers.GetBattlefieldFlagPositionInto(
 ): GetBattlefieldFlagPositionResults
 	local r1, r2, r3 = C_PvP.GetBattlefieldFlagPosition(flagIndex, uiMapId)
 	local fields = Reuse.fields(reuse)
-	fields.uiPosx = Reuse.maybe(fields.uiPosx, r1)
-	fields.uiPosy = Reuse.maybe(fields.uiPosy, r2)
+	fields.uiPosx = Reuse.maybe(reuse.uiPosx, r1)
+	fields.uiPosy = Reuse.maybe(reuse.uiPosy, r2)
 	fields.flagTexture = r3
 	return reuse
 end
@@ -343,9 +343,9 @@ function Wrappers.GetBrawlRewardsInto(
 	local fields = Reuse.fields(reuse)
 	fields.honor = r1
 	fields.experience = r2
-	fields.itemRewards = Reuse.maybe(fields.itemRewards, r3)
-	fields.currencyRewards = Reuse.maybe(fields.currencyRewards, r4)
-	fields.roleShortageBonus = Reuse.maybe(fields.roleShortageBonus, r5)
+	fields.itemRewards = Reuse.maybe(reuse.itemRewards, r3)
+	fields.currencyRewards = Reuse.maybe(reuse.currencyRewards, r4)
+	fields.roleShortageBonus = Reuse.maybe(reuse.roleShortageBonus, r5)
 	fields.hasWon = r6
 	return Reuse.just(reuse)
 end
@@ -468,9 +468,9 @@ function Wrappers.GetRandomBGRewardsInto(reuse: GetRandomBGRewardsResults): GetR
 	local fields = Reuse.fields(reuse)
 	fields.honor = r1
 	fields.experience = r2
-	fields.itemRewards = Reuse.maybe(fields.itemRewards, r3)
-	fields.currencyRewards = Reuse.maybe(fields.currencyRewards, r4)
-	fields.roleShortageBonus = Reuse.maybe(fields.roleShortageBonus, r5)
+	fields.itemRewards = Reuse.maybe(reuse.itemRewards, r3)
+	fields.currencyRewards = Reuse.maybe(reuse.currencyRewards, r4)
+	fields.roleShortageBonus = Reuse.maybe(reuse.roleShortageBonus, r5)
 	return reuse
 end
 
@@ -490,9 +490,9 @@ function Wrappers.GetRandomEpicBGRewardsInto(reuse: GetRandomEpicBGRewardsResult
 	local fields = Reuse.fields(reuse)
 	fields.honor = r1
 	fields.experience = r2
-	fields.itemRewards = Reuse.maybe(fields.itemRewards, r3)
-	fields.currencyRewards = Reuse.maybe(fields.currencyRewards, r4)
-	fields.roleShortageBonus = Reuse.maybe(fields.roleShortageBonus, r5)
+	fields.itemRewards = Reuse.maybe(reuse.itemRewards, r3)
+	fields.currencyRewards = Reuse.maybe(reuse.currencyRewards, r4)
+	fields.roleShortageBonus = Reuse.maybe(reuse.roleShortageBonus, r5)
 	return reuse
 end
 
@@ -514,9 +514,9 @@ function Wrappers.GetRandomTrainingGroundArenaRewardsInto(
 	local fields = Reuse.fields(reuse)
 	fields.honor = r1
 	fields.experience = r2
-	fields.itemRewards = Reuse.maybe(fields.itemRewards, r3)
-	fields.currencyRewards = Reuse.maybe(fields.currencyRewards, r4)
-	fields.roleShortageBonus = Reuse.maybe(fields.roleShortageBonus, r5)
+	fields.itemRewards = Reuse.maybe(reuse.itemRewards, r3)
+	fields.currencyRewards = Reuse.maybe(reuse.currencyRewards, r4)
+	fields.roleShortageBonus = Reuse.maybe(reuse.roleShortageBonus, r5)
 	return reuse
 end
 
@@ -538,9 +538,9 @@ function Wrappers.GetRandomTrainingGroundBGRewardsInto(
 	local fields = Reuse.fields(reuse)
 	fields.honor = r1
 	fields.experience = r2
-	fields.itemRewards = Reuse.maybe(fields.itemRewards, r3)
-	fields.currencyRewards = Reuse.maybe(fields.currencyRewards, r4)
-	fields.roleShortageBonus = Reuse.maybe(fields.roleShortageBonus, r5)
+	fields.itemRewards = Reuse.maybe(reuse.itemRewards, r3)
+	fields.currencyRewards = Reuse.maybe(reuse.currencyRewards, r4)
+	fields.roleShortageBonus = Reuse.maybe(reuse.roleShortageBonus, r5)
 	return reuse
 end
 
@@ -560,9 +560,9 @@ function Wrappers.GetRatedBGRewardsInto(reuse: GetRatedBGRewardsResults): GetRat
 	local fields = Reuse.fields(reuse)
 	fields.honor = r1
 	fields.experience = r2
-	fields.itemRewards = Reuse.maybe(fields.itemRewards, r3)
-	fields.currencyRewards = Reuse.maybe(fields.currencyRewards, r4)
-	fields.roleShortageBonus = Reuse.maybe(fields.roleShortageBonus, r5)
+	fields.itemRewards = Reuse.maybe(reuse.itemRewards, r3)
+	fields.currencyRewards = Reuse.maybe(reuse.currencyRewards, r4)
+	fields.roleShortageBonus = Reuse.maybe(reuse.roleShortageBonus, r5)
 	return reuse
 end
 
@@ -582,9 +582,9 @@ function Wrappers.GetRatedSoloRBGRewardsInto(reuse: GetRatedSoloRBGRewardsResult
 	local fields = Reuse.fields(reuse)
 	fields.honor = r1
 	fields.experience = r2
-	fields.itemRewards = Reuse.maybe(fields.itemRewards, r3)
-	fields.currencyRewards = Reuse.maybe(fields.currencyRewards, r4)
-	fields.roleShortageBonus = Reuse.maybe(fields.roleShortageBonus, r5)
+	fields.itemRewards = Reuse.maybe(reuse.itemRewards, r3)
+	fields.currencyRewards = Reuse.maybe(reuse.currencyRewards, r4)
+	fields.roleShortageBonus = Reuse.maybe(reuse.roleShortageBonus, r5)
 	return reuse
 end
 
@@ -606,9 +606,9 @@ function Wrappers.GetRatedSoloShuffleRewardsInto(
 	local fields = Reuse.fields(reuse)
 	fields.honor = r1
 	fields.experience = r2
-	fields.itemRewards = Reuse.maybe(fields.itemRewards, r3)
-	fields.currencyRewards = Reuse.maybe(fields.currencyRewards, r4)
-	fields.roleShortageBonus = Reuse.maybe(fields.roleShortageBonus, r5)
+	fields.itemRewards = Reuse.maybe(reuse.itemRewards, r3)
+	fields.currencyRewards = Reuse.maybe(reuse.currencyRewards, r4)
+	fields.roleShortageBonus = Reuse.maybe(reuse.roleShortageBonus, r5)
 	return reuse
 end
 
@@ -659,7 +659,7 @@ function Wrappers.GetSeasonBestInfoInto(reuse: GetSeasonBestInfoResults): GetSea
 	local r1, r2 = C_PvP.GetSeasonBestInfo()
 	local fields = Reuse.fields(reuse)
 	fields.tierID = r1
-	fields.nextTierID = Reuse.maybe(fields.nextTierID, r2)
+	fields.nextTierID = Reuse.maybe(reuse.nextTierID, r2)
 	return reuse
 end
 
@@ -730,7 +730,7 @@ function Wrappers.GetZonePVPInfoInto(reuse: GetZonePVPInfoResults): Maybe<GetZon
 	local fields = Reuse.fields(reuse)
 	fields.pvpType = r1
 	fields.isSubZonePvP = r2
-	fields.factionName = Reuse.maybe(fields.factionName, r3)
+	fields.factionName = Reuse.maybe(reuse.factionName, r3)
 	return Reuse.just(reuse)
 end
 

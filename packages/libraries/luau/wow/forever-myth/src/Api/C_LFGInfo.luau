@@ -82,7 +82,7 @@ function Wrappers.GetRoleCheckDifficultyDetailsInto(
 ): GetRoleCheckDifficultyDetailsResults
 	local r1, r2 = C_LFGInfo.GetRoleCheckDifficultyDetails()
 	local fields = Reuse.fields(reuse)
-	fields.maxLevel = Reuse.maybe(fields.maxLevel, r1)
+	fields.maxLevel = Reuse.maybe(reuse.maxLevel, r1)
 	fields.isLevelReduced = r2
 	return reuse
 end

@@ -47,8 +47,8 @@ end
 function Wrappers.GetFailureInfoInto(reuse: GetFailureInfoResults): GetFailureInfoResults
 	local r1, r2 = C_CatalogShop.GetFailureInfo()
 	local fields = Reuse.fields(reuse)
-	fields.errorResultEnum = Reuse.maybe(fields.errorResultEnum, r1)
-	fields.errorResultRaw = Reuse.maybe(fields.errorResultRaw, r2)
+	fields.errorResultEnum = Reuse.maybe(reuse.errorResultEnum, r1)
+	fields.errorResultRaw = Reuse.maybe(reuse.errorResultRaw, r2)
 	return reuse
 end
 

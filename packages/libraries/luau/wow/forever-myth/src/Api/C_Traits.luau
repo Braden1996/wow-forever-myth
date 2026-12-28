@@ -178,8 +178,8 @@ function Wrappers.GetTraitCurrencyInfoInto(
 	local fields = Reuse.fields(reuse)
 	fields.flags = r1
 	fields.type = r2
-	fields.currencyTypesID = Reuse.maybe(fields.currencyTypesID, r3)
-	fields.icon = Reuse.maybe(fields.icon, r4)
+	fields.currencyTypesID = Reuse.maybe(reuse.currencyTypesID, r3)
+	fields.icon = Reuse.maybe(reuse.icon, r4)
 	return reuse
 end
 

@@ -71,9 +71,9 @@ end
 function Wrappers.GetClassInto(reuse: GetClassResults, playerLocation: PlayerLocationMixin): GetClassResults
 	local r1, r2, r3 = C_PlayerInfo.GetClass(playerLocation)
 	local fields = Reuse.fields(reuse)
-	fields.className = Reuse.maybe(fields.className, r1)
-	fields.classFilename = Reuse.maybe(fields.classFilename, r2)
-	fields.classID = Reuse.maybe(fields.classID, r3)
+	fields.className = Reuse.maybe(reuse.className, r1)
+	fields.classFilename = Reuse.maybe(reuse.classFilename, r2)
+	fields.classID = Reuse.maybe(reuse.classID, r3)
 	return reuse
 end
 

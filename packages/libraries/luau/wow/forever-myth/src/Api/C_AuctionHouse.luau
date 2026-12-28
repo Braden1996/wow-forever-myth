@@ -282,24 +282,24 @@ function Wrappers.GetReplicateItemInfoInto(
 	local r1, r2, r3, r4, r5, r6, r7, r8, r9, r10, r11, r12, r13, r14, r15, r16, r17, r18 =
 		C_AuctionHouse.GetReplicateItemInfo(index)
 	local fields = Reuse.fields(reuse)
-	fields.name = Reuse.maybe(fields.name, r1)
-	fields.texture = Reuse.maybe(fields.texture, r2)
+	fields.name = Reuse.maybe(reuse.name, r1)
+	fields.texture = Reuse.maybe(reuse.texture, r2)
 	fields.count = r3
 	fields.qualityID = r4
-	fields.usable = Reuse.maybe(fields.usable, r5)
+	fields.usable = Reuse.maybe(reuse.usable, r5)
 	fields.level = r6
-	fields.levelType = Reuse.maybe(fields.levelType, r7)
+	fields.levelType = Reuse.maybe(reuse.levelType, r7)
 	fields.minBid = r8
 	fields.minIncrement = r9
 	fields.buyoutPrice = r10
 	fields.bidAmount = r11
-	fields.highBidder = Reuse.maybe(fields.highBidder, r12)
-	fields.bidderFullName = Reuse.maybe(fields.bidderFullName, r13)
-	fields.owner = Reuse.maybe(fields.owner, r14)
-	fields.ownerFullName = Reuse.maybe(fields.ownerFullName, r15)
+	fields.highBidder = Reuse.maybe(reuse.highBidder, r12)
+	fields.bidderFullName = Reuse.maybe(reuse.bidderFullName, r13)
+	fields.owner = Reuse.maybe(reuse.owner, r14)
+	fields.ownerFullName = Reuse.maybe(reuse.ownerFullName, r15)
 	fields.saleStatus = r16
 	fields.itemID = r17
-	fields.hasAllInfo = Reuse.maybe(fields.hasAllInfo, r18)
+	fields.hasAllInfo = Reuse.maybe(reuse.hasAllInfo, r18)
 	return reuse
 end
 

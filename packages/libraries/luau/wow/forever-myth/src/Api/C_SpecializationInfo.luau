@@ -182,13 +182,13 @@ function Wrappers.GetSpecializationInfoInto(
 	)
 	local fields = Reuse.fields(reuse)
 	fields.specId = r1
-	fields.name = Reuse.maybe(fields.name, r2)
-	fields.description = Reuse.maybe(fields.description, r3)
-	fields.icon = Reuse.maybe(fields.icon, r4)
-	fields.role = Reuse.maybe(fields.role, r5)
-	fields.primaryStat = Reuse.maybe(fields.primaryStat, r6)
+	fields.name = Reuse.maybe(reuse.name, r2)
+	fields.description = Reuse.maybe(reuse.description, r3)
+	fields.icon = Reuse.maybe(reuse.icon, r4)
+	fields.role = Reuse.maybe(reuse.role, r5)
+	fields.primaryStat = Reuse.maybe(reuse.primaryStat, r6)
 	fields.pointsSpent = r7
-	fields.background = Reuse.maybe(fields.background, r8)
+	fields.background = Reuse.maybe(reuse.background, r8)
 	fields.previewPointsSpent = r9
 	fields.isUnlocked = r10
 	return reuse

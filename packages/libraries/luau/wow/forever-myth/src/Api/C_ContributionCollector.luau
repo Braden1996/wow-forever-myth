@@ -103,7 +103,7 @@ function Wrappers.GetStateInto(reuse: GetStateResults, contributionID: number): 
 	local fields = Reuse.fields(reuse)
 	fields.contributionState = r1
 	fields.contributionPercentageComplete = r2
-	fields.timeOfNextStateChange = Reuse.maybe(fields.timeOfNextStateChange, r3)
+	fields.timeOfNextStateChange = Reuse.maybe(reuse.timeOfNextStateChange, r3)
 	fields.startTime = r4
 	return reuse
 end

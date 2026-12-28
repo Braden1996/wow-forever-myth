@@ -42,7 +42,7 @@ function Wrappers.GetAppearanceInfoByIDInto(
 	end
 	local fields = Reuse.fields(reuse)
 	fields.uiCameraID = r1
-	fields.altHandUICameraID = Reuse.maybe(fields.altHandUICameraID, r2)
+	fields.altHandUICameraID = Reuse.maybe(reuse.altHandUICameraID, r2)
 	return Reuse.just(reuse)
 end
 
@@ -77,11 +77,11 @@ function Wrappers.GetArtifactItemInfoInto(reuse: GetArtifactItemInfoResults): Ma
 	end
 	local fields = Reuse.fields(reuse)
 	fields.itemID = r1
-	fields.altItemID = Reuse.maybe(fields.altItemID, r2)
+	fields.altItemID = Reuse.maybe(reuse.altItemID, r2)
 	fields.artifactAppearanceID = r3
 	fields.appearanceModID = r4
-	fields.itemAppearanceID = Reuse.maybe(fields.itemAppearanceID, r5)
-	fields.altItemAppearanceID = Reuse.maybe(fields.altItemAppearanceID, r6)
+	fields.itemAppearanceID = Reuse.maybe(reuse.itemAppearanceID, r5)
+	fields.altItemAppearanceID = Reuse.maybe(reuse.altItemAppearanceID, r6)
 	fields.altOnTop = r7
 	return Reuse.just(reuse)
 end

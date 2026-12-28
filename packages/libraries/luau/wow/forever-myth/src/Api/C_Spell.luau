@@ -106,8 +106,8 @@ function Wrappers.GetLastCategoryCooldownSourceInto(
 		return Maybe.nothing()
 	end
 	local fields = Reuse.fields(reuse)
-	fields.spellID = Reuse.maybe(fields.spellID, r1)
-	fields.itemID = Reuse.maybe(fields.itemID, r2)
+	fields.spellID = Reuse.maybe(reuse.spellID, r1)
+	fields.itemID = Reuse.maybe(reuse.itemID, r2)
 	return Reuse.just(reuse)
 end
 
@@ -354,7 +354,7 @@ function Wrappers.GetSpellTextureInto(
 	local fields = Reuse.fields(reuse)
 	fields.iconID = r1
 	fields.originalIconID = r2
-	fields.conditionalIconID = Reuse.maybe(fields.conditionalIconID, r3)
+	fields.conditionalIconID = Reuse.maybe(reuse.conditionalIconID, r3)
 	return Reuse.just(reuse)
 end
 

@@ -10,8 +10,8 @@ export type T = {
 
 export type Report = { passed: number, failed: { string }, names: { string } }
 
-local function uncheckedTable(value: unknown): { [any]: any }
-	return value :: any
+local function uncheckedTable(value: unknown): { [unknown]: unknown }
+	return value :: { [unknown]: unknown }
 end
 
 local function render(value: unknown, depth: number?): string
@@ -22,7 +22,7 @@ local function render(value: unknown, depth: number?): string
 		return tostring(value)
 	end
 	local t = uncheckedTable(value)
-	local keys = {}
+	local keys: { unknown } = {}
 	for key in pairs(t) do
 		table.insert(keys, key)
 	end

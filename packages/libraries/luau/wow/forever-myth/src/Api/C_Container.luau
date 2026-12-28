@@ -226,7 +226,7 @@ function Wrappers.GetContainerNumFreeSlotsInto(
 	local r1, r2 = C_Container.GetContainerNumFreeSlots(bagIndex)
 	local fields = Reuse.fields(reuse)
 	fields.numFreeSlots = r1
-	fields.bagFamily = Reuse.maybe(fields.bagFamily, r2)
+	fields.bagFamily = Reuse.maybe(reuse.bagFamily, r2)
 	return reuse
 end
 

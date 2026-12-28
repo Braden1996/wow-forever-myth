@@ -299,7 +299,7 @@ function Wrappers.GetIllusionStringsInto(
 	local fields = Reuse.fields(reuse)
 	fields.name = r1
 	fields.hyperlink = r2
-	fields.sourceText = Reuse.maybe(fields.sourceText, r3)
+	fields.sourceText = Reuse.maybe(reuse.sourceText, r3)
 	return Reuse.just(reuse)
 end
 

@@ -27,8 +27,8 @@ function Wrappers.UpdateMouseOverTooltipInto(
 ): UpdateMouseOverTooltipResults
 	local r1, r2 = object:UpdateMouseOverTooltip(x, y)
 	local fields = Reuse.fields(reuse)
-	fields.questID = Reuse.maybe(fields.questID, r1)
-	fields.numObjectives = Reuse.maybe(fields.numObjectives, r2)
+	fields.questID = Reuse.maybe(reuse.questID, r1)
+	fields.numObjectives = Reuse.maybe(reuse.numObjectives, r2)
 	return reuse
 end
 

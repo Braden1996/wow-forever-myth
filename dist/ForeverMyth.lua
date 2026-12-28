@@ -1,4 +1,4 @@
--- wow-forever-myth 0.6.1: the WoW: Forever API in Maybe, Result and Task idioms (Lua 5.1).
+-- wow-forever-myth 0.6.2: the WoW: Forever API in Maybe, Result and Task idioms (Lua 5.1).
 -- https://github.com/Braden1996/wow-forever-myth - generated from the Luau sources by Sergeant; do not edit.
 -- Listed in a .toc it stores the library as `ns.ForeverMyth`; loaded any other way it returns it.
 -- It bundles luau-true-myth (https://github.com/Braden1996/luau-true-myth).
@@ -166,7 +166,7 @@ do
                     return NOTHING
                 end
 
-                return uncheckedJustOfNonNil(value)
+                return (uncheckedJustOfNonNil(value))
             end
             function Maybe.isJust(maybe)
                 return maybe.kind == 'Just'
@@ -175,7 +175,7 @@ do
                 return maybe.kind == 'Nothing'
             end
             function Maybe.map(maybe, f)
-                local m = uncheckedView(maybe)
+                local m = (uncheckedView(maybe))
 
                 if m.kind == 'Just' then
                     return Maybe.of(f(m.value))
@@ -184,7 +184,7 @@ do
                 return NOTHING
             end
             function Maybe.mapOr(maybe, default, f)
-                local m = uncheckedView(maybe)
+                local m = (uncheckedView(maybe))
 
                 if m.kind == 'Just' then
                     return f(m.value)
@@ -193,7 +193,7 @@ do
                 return default
             end
             function Maybe.mapOrElse(maybe, orElse, f)
-                local m = uncheckedView(maybe)
+                local m = (uncheckedView(maybe))
 
                 if m.kind == 'Just' then
                     return f(m.value)
@@ -202,7 +202,7 @@ do
                 return orElse()
             end
             function Maybe.match(maybe, matcher)
-                local m = uncheckedView(maybe)
+                local m = (uncheckedView(maybe))
 
                 if m.kind == 'Just' then
                     return matcher.Just(m.value)
@@ -211,41 +211,41 @@ do
                 return matcher.Nothing()
             end
             function Maybe.andThen(maybe, f)
-                local m = uncheckedView(maybe)
+                local m = (uncheckedView(maybe))
 
                 if m.kind == 'Just' then
-                    return uncheckedView(f(m.value))
+                    return (uncheckedView(f(m.value)))
                 end
 
                 return NOTHING
             end
             function Maybe.and_(maybe, other)
                 if uncheckedView(maybe).kind == 'Just' then
-                    return uncheckedView(other)
+                    return (uncheckedView(other))
                 end
 
                 return NOTHING
             end
             function Maybe.or_(maybe, other)
-                local m = uncheckedView(maybe)
+                local m = (uncheckedView(maybe))
 
                 if m.kind == 'Just' then
                     return m
                 end
 
-                return uncheckedView(other)
+                return (uncheckedView(other))
             end
             function Maybe.orElse(maybe, f)
-                local m = uncheckedView(maybe)
+                local m = (uncheckedView(maybe))
 
                 if m.kind == 'Just' then
                     return m
                 end
 
-                return uncheckedView(f())
+                return (uncheckedView(f()))
             end
             function Maybe.unwrapOr(maybe, default)
-                local m = uncheckedView(maybe)
+                local m = (uncheckedView(maybe))
 
                 if m.kind == 'Just' then
                     return m.value
@@ -254,7 +254,7 @@ do
                 return default
             end
             function Maybe.unwrapOrElse(maybe, f)
-                local m = uncheckedView(maybe)
+                local m = (uncheckedView(maybe))
 
                 if m.kind == 'Just' then
                     return m.value
@@ -263,16 +263,16 @@ do
                 return f()
             end
             function Maybe.flatten(maybe)
-                local m = uncheckedView(maybe)
+                local m = (uncheckedView(maybe))
 
                 if m.kind == 'Just' then
-                    return uncheckedView(m.value)
+                    return (uncheckedView(m.value))
                 end
 
                 return NOTHING
             end
             function Maybe.filter(maybe, predicate)
-                local m = uncheckedView(maybe)
+                local m = (uncheckedView(maybe))
 
                 if m.kind == 'Just' and predicate(m.value) then
                     return m
@@ -291,7 +291,7 @@ do
                 return Show.value(maybe)
             end
             function Maybe.inspect(maybe, f)
-                local m = uncheckedView(maybe)
+                local m = (uncheckedView(maybe))
 
                 if m.kind == 'Just' then
                     f(m.value)
@@ -321,13 +321,13 @@ do
                 local values = {}
 
                 for _, maybe in ipairs(maybes)do
-                    local m = uncheckedView(maybe)
+                    local m = (uncheckedView(maybe))
 
                     if m.kind == 'Nothing' then
                         return NOTHING
                     end
 
-                    table.insert(values, m.value)
+                    (table.insert)(values, m.value)
                 end
 
                 return Maybe.just(values)
@@ -336,10 +336,10 @@ do
                 local values = {}
 
                 for _, maybe in ipairs(maybes)do
-                    local m = uncheckedView(maybe)
+                    local m = (uncheckedView(maybe))
 
                     if m.kind == 'Just' then
-                        table.insert(values, m.value)
+                        (table.insert)(values, m.value)
                     end
                 end
 
@@ -395,7 +395,7 @@ do
                 return result.kind == 'Err'
             end
             function Result.map(result, f)
-                local r = uncheckedView(result)
+                local r = (uncheckedView(result))
 
                 if r.kind == 'Ok' then
                     return Result.ok(f(r.value))
@@ -404,7 +404,7 @@ do
                 return r
             end
             function Result.mapErr(result, f)
-                local r = uncheckedView(result)
+                local r = (uncheckedView(result))
 
                 if r.kind == 'Err' then
                     return Result.err(f(r.error))
@@ -413,7 +413,7 @@ do
                 return r
             end
             function Result.mapOr(result, default, f)
-                local r = uncheckedView(result)
+                local r = (uncheckedView(result))
 
                 if r.kind == 'Ok' then
                     return f(r.value)
@@ -422,7 +422,7 @@ do
                 return default
             end
             function Result.mapOrElse(result, orElse, f)
-                local r = uncheckedView(result)
+                local r = (uncheckedView(result))
 
                 if r.kind == 'Ok' then
                     return f(r.value)
@@ -431,7 +431,7 @@ do
                 return orElse(r.error)
             end
             function Result.match(result, matcher)
-                local r = uncheckedView(result)
+                local r = (uncheckedView(result))
 
                 if r.kind == 'Ok' then
                     return matcher.Ok(r.value)
@@ -440,43 +440,43 @@ do
                 return matcher.Err(r.error)
             end
             function Result.andThen(result, f)
-                local r = uncheckedView(result)
+                local r = (uncheckedView(result))
 
                 if r.kind == 'Ok' then
-                    return uncheckedView(f(r.value))
+                    return (uncheckedView(f(r.value)))
                 end
 
                 return r
             end
             function Result.and_(result, other)
-                local r = uncheckedView(result)
+                local r = (uncheckedView(result))
 
                 if r.kind == 'Ok' then
-                    return uncheckedView(other)
+                    return (uncheckedView(other))
                 end
 
                 return r
             end
             function Result.or_(result, other)
-                local r = uncheckedView(result)
+                local r = (uncheckedView(result))
 
                 if r.kind == 'Ok' then
                     return r
                 end
 
-                return uncheckedView(other)
+                return (uncheckedView(other))
             end
             function Result.orElse(result, f)
-                local r = uncheckedView(result)
+                local r = (uncheckedView(result))
 
                 if r.kind == 'Ok' then
                     return r
                 end
 
-                return uncheckedView(f(r.error))
+                return (uncheckedView(f(r.error)))
             end
             function Result.unwrapOr(result, default)
-                local r = uncheckedView(result)
+                local r = (uncheckedView(result))
 
                 if r.kind == 'Ok' then
                     return r.value
@@ -485,7 +485,7 @@ do
                 return default
             end
             function Result.unwrapOrElse(result, f)
-                local r = uncheckedView(result)
+                local r = (uncheckedView(result))
 
                 if r.kind == 'Ok' then
                     return r.value
@@ -494,10 +494,10 @@ do
                 return f(r.error)
             end
             function Result.flatten(result)
-                local r = uncheckedView(result)
+                local r = (uncheckedView(result))
 
                 if r.kind == 'Ok' then
-                    return uncheckedView(r.value)
+                    return (uncheckedView(r.value))
                 end
 
                 return r
@@ -515,7 +515,7 @@ do
                 return Show.value(result)
             end
             function Result.inspect(result, f)
-                local r = uncheckedView(result)
+                local r = (uncheckedView(result))
 
                 if r.kind == 'Ok' then
                     f(r.value)
@@ -524,7 +524,7 @@ do
                 return result
             end
             function Result.inspectErr(result, f)
-                local r = uncheckedView(result)
+                local r = (uncheckedView(result))
 
                 if r.kind == 'Err' then
                     f(r.error)
@@ -536,13 +536,13 @@ do
                 local values = {}
 
                 for _, result in ipairs(results)do
-                    local r = uncheckedView(result)
+                    local r = (uncheckedView(result))
 
                     if r.kind == 'Err' then
                         return r
                     end
 
-                    table.insert(values, r.value)
+                    (table.insert)(values, r.value)
                 end
 
                 return Result.ok(values)
@@ -551,13 +551,13 @@ do
                 local errors = {}
 
                 for _, result in ipairs(results)do
-                    local r = uncheckedView(result)
+                    local r = (uncheckedView(result))
 
                     if r.kind == 'Ok' then
                         return r
                     end
 
-                    table.insert(errors, r.error)
+                    (table.insert)(errors, r.error)
                 end
 
                 return Result.err(errors)
@@ -566,12 +566,12 @@ do
                 local values, errors = {}, {}
 
                 for _, result in ipairs(results)do
-                    local r = uncheckedView(result)
+                    local r = (uncheckedView(result))
 
                     if r.kind == 'Ok' then
-                        table.insert(values, r.value)
+                        (table.insert)(values, r.value)
                     else
-                        table.insert(errors, r.error)
+                        (table.insert)(errors, r.error)
                     end
                 end
 
@@ -741,9 +741,9 @@ do
             }
 
             local function uncheckedWeakKeyedThreads()
-                return (setmetatable({}, {
+                return setmetatable({}, {
                     __mode = 'k',
-                }))
+                })
             end
 
             local asyncThreads = uncheckedWeakKeyedThreads()
@@ -797,7 +797,7 @@ do
                     reason = reason,
                 })
             end
-            local function whenRecordSettles(task, callback)
+            local function uncheckedWhenRecordSettles(task, callback)
                 local inner = uncheckedRecordOf(task)
                 local state = inner.state
 
@@ -808,7 +808,7 @@ do
                 end
             end
             local function settleLike(source, target)
-                whenRecordSettles(source, function(result)
+                uncheckedWhenRecordSettles(source, function(result)
                     if result.kind == 'Ok' then
                         resolveRecord(target, result.value)
                     else
@@ -818,7 +818,7 @@ do
             end
 
             function Task.whenSettled(task, callback)
-                whenRecordSettles(task, callback)
+                uncheckedWhenRecordSettles(task, callback)
             end
             function Task.new(executor)
                 local task = newPendingRecord()
@@ -877,7 +877,7 @@ do
                     return nil
                 end
 
-                return toResult(state)
+                return (toResult(state))
             end
             function Task.isPending(task)
                 return task.state.kind == 'Pending'
@@ -891,7 +891,7 @@ do
             function Task.map(task, f)
                 local target = newPendingRecord()
 
-                whenRecordSettles(task, function(result)
+                Task.whenSettled(task, function(result)
                     if result.kind == 'Ok' then
                         resolveRecord(target, f(result.value))
                     else
@@ -904,7 +904,7 @@ do
             function Task.mapRejected(task, f)
                 local target = newPendingRecord()
 
-                whenRecordSettles(task, function(result)
+                Task.whenSettled(task, function(result)
                     if result.kind == 'Ok' then
                         resolveRecord(target, result.value)
                     else
@@ -917,7 +917,7 @@ do
             function Task.andThen(task, f)
                 local target = newPendingRecord()
 
-                whenRecordSettles(task, function(result)
+                Task.whenSettled(task, function(result)
                     if result.kind == 'Ok' then
                         settleLike(f(result.value), target)
                     else
@@ -930,7 +930,7 @@ do
             function Task.orElse(task, f)
                 local target = newPendingRecord()
 
-                whenRecordSettles(task, function(result)
+                Task.whenSettled(task, function(result)
                     if result.kind == 'Ok' then
                         resolveRecord(target, result.value)
                     else
@@ -943,7 +943,7 @@ do
             function Task.and_(task, other)
                 local target = newPendingRecord()
 
-                whenRecordSettles(task, function(result)
+                Task.whenSettled(task, function(result)
                     if result.kind == 'Ok' then
                         settleLike(other, target)
                     else
@@ -956,7 +956,7 @@ do
             function Task.or_(task, other)
                 local target = newPendingRecord()
 
-                whenRecordSettles(task, function(result)
+                Task.whenSettled(task, function(result)
                     if result.kind == 'Ok' then
                         resolveRecord(target, result.value)
                     else
@@ -969,7 +969,7 @@ do
             function Task.match(task, matcher)
                 local target = newPendingRecord()
 
-                whenRecordSettles(task, function(result)
+                Task.whenSettled(task, function(result)
                     if result.kind == 'Ok' then
                         resolveRecord(target, matcher.Resolved(result.value))
                     else
@@ -982,14 +982,14 @@ do
             function Task.toResult(task)
                 local target = newPendingRecord()
 
-                whenRecordSettles(task, function(result)
+                Task.whenSettled(task, function(result)
                     resolveRecord(target, result)
                 end)
 
                 return target
             end
             function Task.inspect(task, f)
-                whenRecordSettles(task, function(result)
+                Task.whenSettled(task, function(result)
                     if result.kind == 'Ok' then
                         f(result.value)
                     end
@@ -998,7 +998,7 @@ do
                 return task
             end
             function Task.inspectRejected(task, f)
-                whenRecordSettles(task, function(result)
+                Task.whenSettled(task, function(result)
                     if result.kind == 'Err' then
                         f(result.error)
                     end
@@ -1018,7 +1018,7 @@ do
                 end
 
                 for index, task in ipairs(tasks)do
-                    whenRecordSettles(task, function(result)
+                    Task.whenSettled(task, function(result)
                         if result.kind == 'Ok' then
                             values[index] = result.value
                             remaining = remaining - 1
@@ -1046,7 +1046,7 @@ do
                 end
 
                 for index, task in ipairs(tasks)do
-                    whenRecordSettles(task, function(result)
+                    Task.whenSettled(task, function(result)
                         results[index] = result
                         remaining = remaining - 1
 
@@ -1070,7 +1070,7 @@ do
                 end
 
                 for index, task in ipairs(tasks)do
-                    whenRecordSettles(task, function(result)
+                    Task.whenSettled(task, function(result)
                         if result.kind == 'Ok' then
                             resolveRecord(target, result.value)
                         else
@@ -1121,7 +1121,7 @@ do
                 local state = uncheckedRecordOf(task).state
 
                 if state.kind ~= 'Pending' then
-                    return toResult(state)
+                    return (toResult(state))
                 end
 
                 local thread = coroutine.running()
@@ -1132,7 +1132,7 @@ do
 
                 local settled = nil
 
-                whenRecordSettles(task, function(result)
+                Task.whenSettled(task, function(result)
                     settled = result
 
                     local ok, raised = coroutine.resume(thread)
@@ -1177,18 +1177,6 @@ do
                 return target
             end
 
-            local function delayBeforeNextAttempt(
-                reason,
-                status,
-                strategy,
-                shouldRetry
-            )
-                if shouldRetry ~= nil and not shouldRetry(reason, status) then
-                    return nil
-                end
-
-                return strategy()
-            end
             local function waitThen(seconds, schedule, continue)
                 if seconds <= 0 then
                     continue()
@@ -1225,22 +1213,29 @@ do
 
                     rejectRecord(target, failed)
                 end
+                local function delayBeforeNextAttempt(reason, status)
+                    if shouldRetry ~= nil and not shouldRetry(reason, status) then
+                        return nil
+                    end
+
+                    return strategy()
+                end
                 local function attempt(count)
                     local status = {
                         count = count,
                         elapsed = elapsed,
                     }
 
-                    whenRecordSettles(retryable(status), function(result)
+                    Task.whenSettled(retryable(status), function(result)
                         if result.kind == 'Ok' then
                             resolveRecord(target, result.value)
 
                             return
                         end
 
-                        table.insert(rejections, result.error)
+                        (table.insert)(rejections, result.error)
 
-                        local delay = delayBeforeNextAttempt(result.error, status, strategy, shouldRetry)
+                        local delay = delayBeforeNextAttempt(result.error, status)
 
                         if delay == nil then
                             giveUp(count + 1)
@@ -1282,11 +1277,6 @@ do
             local Maybe = __DARKLUA_BUNDLE_MODULES.b()
             local Reuse = {}
 
-            local function uncheckedWeakKeys()
-                return (setmetatable({}, {
-                    __mode = 'k',
-                }))
-            end
             local function uncheckedAsMaybe(cell)
                 return cell
             end
@@ -1297,8 +1287,12 @@ do
                 return record
             end
 
-            local ownedCells = uncheckedWeakKeys()
-            local cellOfRecord = uncheckedWeakKeys()
+            local ownedCells = setmetatable({}, {
+                __mode = 'k',
+            })
+            local cellOfRecord = setmetatable({}, {
+                __mode = 'k',
+            })
 
             local function newCell(value)
                 local cell = {
@@ -1971,7 +1965,7 @@ do
                 local fields = Reuse.fields(reuse)
 
                 fields.isTimed = r1
-                fields.hideTimerInTooltip = Reuse.maybe(fields.hideTimerInTooltip, r2)
+                fields.hideTimerInTooltip = Reuse.maybe(reuse.hideTimerInTooltip, r2)
 
                 return reuse
             end
@@ -2041,9 +2035,9 @@ do
                 fields.appearanceName = r2
                 fields.displayIndex = r3
                 fields.unlocked = r4
-                fields.failureDescription = Reuse.maybe(fields.failureDescription, r5)
+                fields.failureDescription = Reuse.maybe(reuse.failureDescription, r5)
                 fields.uiCameraID = r6
-                fields.altHandCameraID = Reuse.maybe(fields.altHandCameraID, r7)
+                fields.altHandCameraID = Reuse.maybe(reuse.altHandCameraID, r7)
                 fields.swatchColorR = r8
                 fields.swatchColorG = r9
                 fields.swatchColorB = r10
@@ -2094,9 +2088,9 @@ do
                 fields.appearanceName = r3
                 fields.displayIndex = r4
                 fields.unlocked = r5
-                fields.failureDescription = Reuse.maybe(fields.failureDescription, r6)
+                fields.failureDescription = Reuse.maybe(reuse.failureDescription, r6)
                 fields.uiCameraID = r7
-                fields.altHandCameraID = Reuse.maybe(fields.altHandCameraID, r8)
+                fields.altHandCameraID = Reuse.maybe(reuse.altHandCameraID, r8)
                 fields.swatchColorR = r9
                 fields.swatchColorG = r10
                 fields.swatchColorB = r11
@@ -2178,7 +2172,7 @@ do
                 local fields = Reuse.fields(reuse)
 
                 fields.itemID = r1
-                fields.altItemID = Reuse.maybe(fields.altItemID, r2)
+                fields.altItemID = Reuse.maybe(reuse.altItemID, r2)
                 fields.name = r3
                 fields.icon = r4
                 fields.xp = r5
@@ -2186,8 +2180,8 @@ do
                 fields.quality = r7
                 fields.artifactAppearanceID = r8
                 fields.appearanceModID = r9
-                fields.itemAppearanceID = Reuse.maybe(fields.itemAppearanceID, r10)
-                fields.altItemAppearanceID = Reuse.maybe(fields.altItemAppearanceID, r11)
+                fields.itemAppearanceID = Reuse.maybe(reuse.itemAppearanceID, r10)
+                fields.altItemAppearanceID = Reuse.maybe(reuse.altItemAppearanceID, r11)
                 fields.altOnTop = r12
                 fields.tier = r13
 
@@ -2273,7 +2267,7 @@ do
                 local fields = Reuse.fields(reuse)
 
                 fields.itemID = r1
-                fields.altItemID = Reuse.maybe(fields.altItemID, r2)
+                fields.altItemID = Reuse.maybe(reuse.altItemID, r2)
                 fields.name = r3
                 fields.icon = r4
                 fields.xp = r5
@@ -2281,8 +2275,8 @@ do
                 fields.quality = r7
                 fields.artifactAppearanceID = r8
                 fields.appearanceModID = r9
-                fields.itemAppearanceID = Reuse.maybe(fields.itemAppearanceID, r10)
-                fields.altItemAppearanceID = Reuse.maybe(fields.altItemAppearanceID, r11)
+                fields.itemAppearanceID = Reuse.maybe(reuse.itemAppearanceID, r10)
+                fields.altItemAppearanceID = Reuse.maybe(reuse.altItemAppearanceID, r11)
                 fields.altOnTop = r12
                 fields.tier = r13
 
@@ -2493,7 +2487,7 @@ do
                 local fields = Reuse.fields(reuse)
 
                 fields.itemID = r1
-                fields.altItemID = Reuse.maybe(fields.altItemID, r2)
+                fields.altItemID = Reuse.maybe(reuse.altItemID, r2)
                 fields.name = r3
                 fields.icon = r4
                 fields.xp = r5
@@ -2501,8 +2495,8 @@ do
                 fields.quality = r7
                 fields.artifactAppearanceID = r8
                 fields.appearanceModID = r9
-                fields.itemAppearanceID = Reuse.maybe(fields.itemAppearanceID, r10)
-                fields.altItemAppearanceID = Reuse.maybe(fields.altItemAppearanceID, r11)
+                fields.itemAppearanceID = Reuse.maybe(reuse.itemAppearanceID, r10)
+                fields.altItemAppearanceID = Reuse.maybe(reuse.altItemAppearanceID, r11)
                 fields.altOnTop = r12
                 fields.tier = r13
 
@@ -2813,24 +2807,24 @@ do
                 local r1, r2, r3, r4, r5, r6, r7, r8, r9, r10, r11, r12, r13, r14, r15, r16, r17, r18 = C_AuctionHouse.GetReplicateItemInfo(index)
                 local fields = Reuse.fields(reuse)
 
-                fields.name = Reuse.maybe(fields.name, r1)
-                fields.texture = Reuse.maybe(fields.texture, r2)
+                fields.name = Reuse.maybe(reuse.name, r1)
+                fields.texture = Reuse.maybe(reuse.texture, r2)
                 fields.count = r3
                 fields.qualityID = r4
-                fields.usable = Reuse.maybe(fields.usable, r5)
+                fields.usable = Reuse.maybe(reuse.usable, r5)
                 fields.level = r6
-                fields.levelType = Reuse.maybe(fields.levelType, r7)
+                fields.levelType = Reuse.maybe(reuse.levelType, r7)
                 fields.minBid = r8
                 fields.minIncrement = r9
                 fields.buyoutPrice = r10
                 fields.bidAmount = r11
-                fields.highBidder = Reuse.maybe(fields.highBidder, r12)
-                fields.bidderFullName = Reuse.maybe(fields.bidderFullName, r13)
-                fields.owner = Reuse.maybe(fields.owner, r14)
-                fields.ownerFullName = Reuse.maybe(fields.ownerFullName, r15)
+                fields.highBidder = Reuse.maybe(reuse.highBidder, r12)
+                fields.bidderFullName = Reuse.maybe(reuse.bidderFullName, r13)
+                fields.owner = Reuse.maybe(reuse.owner, r14)
+                fields.ownerFullName = Reuse.maybe(reuse.ownerFullName, r15)
                 fields.saleStatus = r16
                 fields.itemID = r17
-                fields.hasAllInfo = Reuse.maybe(fields.hasAllInfo, r18)
+                fields.hasAllInfo = Reuse.maybe(reuse.hasAllInfo, r18)
 
                 return reuse
             end
@@ -3804,8 +3798,8 @@ do
                 local r1, r2 = C_CatalogShop.GetFailureInfo()
                 local fields = Reuse.fields(reuse)
 
-                fields.errorResultEnum = Reuse.maybe(fields.errorResultEnum, r1)
-                fields.errorResultRaw = Reuse.maybe(fields.errorResultRaw, r2)
+                fields.errorResultEnum = Reuse.maybe(reuse.errorResultEnum, r1)
+                fields.errorResultRaw = Reuse.maybe(reuse.errorResultRaw, r2)
 
                 return reuse
             end
@@ -4030,7 +4024,7 @@ do
                 fields.name = r1
                 fields.id = r2
                 fields.timeLimit = r3
-                fields.texture = Reuse.maybe(fields.texture, r4)
+                fields.texture = Reuse.maybe(reuse.texture, r4)
                 fields.backgroundTexture = r5
                 fields.mapID = r6
 
@@ -4326,7 +4320,7 @@ do
 
                 fields.canChange = r1
                 fields.canAdd = r2
-                fields.changeError = Reuse.maybe(fields.changeError, r3)
+                fields.changeError = Reuse.maybe(reuse.changeError, r3)
 
                 return reuse
             end
@@ -4379,8 +4373,8 @@ do
 
                 local fields = Reuse.fields(reuse)
 
-                fields.subTreeIDs = Reuse.maybe(fields.subTreeIDs, r1)
-                fields.requiredPlayerLevel = Reuse.maybe(fields.requiredPlayerLevel, r2)
+                fields.subTreeIDs = Reuse.maybe(reuse.subTreeIDs, r1)
+                fields.requiredPlayerLevel = Reuse.maybe(reuse.requiredPlayerLevel, r2)
 
                 return Reuse.just(reuse)
             end
@@ -4402,8 +4396,8 @@ do
                 local r1, r2 = C_ClassTalents.GetNextStarterBuildPurchase()
                 local fields = Reuse.fields(reuse)
 
-                fields.nodeID = Reuse.maybe(fields.nodeID, r1)
-                fields.entryID = Reuse.maybe(fields.entryID, r2)
+                fields.nodeID = Reuse.maybe(reuse.nodeID, r1)
+                fields.entryID = Reuse.maybe(reuse.entryID, r2)
 
                 return reuse
             end
@@ -4477,7 +4471,7 @@ do
                 local fields = Reuse.fields(reuse)
 
                 fields.result = r1
-                fields.changeError = Reuse.maybe(fields.changeError, r2)
+                fields.changeError = Reuse.maybe(reuse.changeError, r2)
                 fields.newLearnedNodeIDs = r3
 
                 return reuse
@@ -4719,7 +4713,7 @@ do
                 local fields = Reuse.fields(reuse)
 
                 fields.error = r1
-                fields.info = Reuse.maybe(fields.info, r2)
+                fields.info = Reuse.maybe(reuse.info, r2)
                 fields.showError = r3
 
                 return Reuse.just(reuse)
@@ -5394,7 +5388,7 @@ do
                 local fields = Reuse.fields(reuse)
 
                 fields.mapID = r1
-                fields.mapName = Reuse.maybe(fields.mapName, r2)
+                fields.mapName = Reuse.maybe(reuse.mapName, r2)
                 fields.status = r3
                 fields.instanceIDLow = r4
                 fields.instanceIDHigh = r5
@@ -5862,7 +5856,7 @@ do
 
                 local fields = Reuse.fields(reuse)
 
-                fields.spells = Reuse.maybe(fields.spells, r1)
+                fields.spells = Reuse.maybe(reuse.spells, r1)
                 fields.result = r2
 
                 return Reuse.just(reuse)
@@ -5892,7 +5886,7 @@ do
 
                 local fields = Reuse.fields(reuse)
 
-                fields.spells = Reuse.maybe(fields.spells, r1)
+                fields.spells = Reuse.maybe(reuse.spells, r1)
                 fields.result = r2
 
                 return Reuse.just(reuse)
@@ -6255,7 +6249,7 @@ do
                 local fields = Reuse.fields(reuse)
 
                 fields.numFreeSlots = r1
-                fields.bagFamily = Reuse.maybe(fields.bagFamily, r2)
+                fields.bagFamily = Reuse.maybe(reuse.bagFamily, r2)
 
                 return reuse
             end
@@ -6338,7 +6332,7 @@ do
                 local fields = Reuse.fields(reuse)
 
                 fields.result = r1
-                fields.mapID = Reuse.maybe(fields.mapID, r2)
+                fields.mapID = Reuse.maybe(reuse.mapID, r2)
 
                 return reuse
             end
@@ -6399,7 +6393,7 @@ do
                 local fields = Reuse.fields(reuse)
 
                 fields.result = r1
-                fields.mapInfo = Reuse.maybe(fields.mapInfo, r2)
+                fields.mapInfo = Reuse.maybe(reuse.mapInfo, r2)
 
                 return reuse
             end
@@ -6607,7 +6601,7 @@ do
 
                 fields.contributionState = r1
                 fields.contributionPercentageComplete = r2
-                fields.timeOfNextStateChange = Reuse.maybe(fields.timeOfNextStateChange, r3)
+                fields.timeOfNextStateChange = Reuse.maybe(reuse.timeOfNextStateChange, r3)
                 fields.startTime = r4
 
                 return reuse
@@ -6909,7 +6903,7 @@ do
                 local fields = Reuse.fields(reuse)
 
                 fields.canTransferCurrency = r1
-                fields.failureReason = Reuse.maybe(fields.failureReason, r2)
+                fields.failureReason = Reuse.maybe(reuse.failureReason, r2)
 
                 return reuse
             end
@@ -6925,8 +6919,8 @@ do
                 local r1, r2 = C_CurrencyInfo.DoesWarModeBonusApply(currencyID)
                 local fields = Reuse.fields(reuse)
 
-                fields.warModeApplies = Reuse.maybe(fields.warModeApplies, r1)
-                fields.limitOncePerTooltip = Reuse.maybe(fields.limitOncePerTooltip, r2)
+                fields.warModeApplies = Reuse.maybe(reuse.warModeApplies, r1)
+                fields.limitOncePerTooltip = Reuse.maybe(reuse.limitOncePerTooltip, r2)
 
                 return reuse
             end
@@ -7207,7 +7201,7 @@ do
                 local fields = Reuse.fields(reuse)
 
                 fields.isEnabled = r1
-                fields.failureReason = Reuse.maybe(fields.failureReason, r2)
+                fields.failureReason = Reuse.maybe(reuse.failureReason, r2)
 
                 return reuse
             end
@@ -7672,7 +7666,7 @@ do
                 local fields = Reuse.fields(reuse)
 
                 fields.track = r1
-                fields.trackSortIndex = Reuse.maybe(fields.trackSortIndex, r2)
+                fields.trackSortIndex = Reuse.maybe(reuse.trackSortIndex, r2)
 
                 return Reuse.just(reuse)
             end
@@ -8460,7 +8454,7 @@ do
                 local fields = Reuse.fields(reuse)
 
                 fields.abilities = r1
-                fields.extraAbilities = Reuse.maybe(fields.extraAbilities, r2)
+                fields.extraAbilities = Reuse.maybe(reuse.extraAbilities, r2)
 
                 return reuse
             end
@@ -8493,7 +8487,7 @@ do
                 local fields = Reuse.fields(reuse)
 
                 fields.autoCombatSpells = r1
-                fields.autoCombatAutoAttack = Reuse.maybe(fields.autoCombatAutoAttack, r2)
+                fields.autoCombatAutoAttack = Reuse.maybe(reuse.autoCombatAutoAttack, r2)
 
                 return Reuse.just(reuse)
             end
@@ -8541,10 +8535,10 @@ do
                 local r1, r2, r3, r4 = C_Garrison.GetGarrisonInfo(garrisonType)
                 local fields = Reuse.fields(reuse)
 
-                fields.garrisonLevel = Reuse.maybe(fields.garrisonLevel, r1)
-                fields.mapTexture = Reuse.maybe(fields.mapTexture, r2)
-                fields.townHallX = Reuse.maybe(fields.townHallX, r3)
-                fields.townHallY = Reuse.maybe(fields.townHallY, r4)
+                fields.garrisonLevel = Reuse.maybe(reuse.garrisonLevel, r1)
+                fields.mapTexture = Reuse.maybe(reuse.mapTexture, r2)
+                fields.townHallX = Reuse.maybe(reuse.townHallX, r3)
+                fields.townHallY = Reuse.maybe(reuse.townHallY, r4)
 
                 return reuse
             end
@@ -8756,7 +8750,7 @@ do
                 local fields = Reuse.fields(reuse)
 
                 fields.isMet = r1
-                fields.failureString = Reuse.maybe(fields.failureString, r2)
+                fields.failureString = Reuse.maybe(reuse.failureString, r2)
 
                 return reuse
             end
@@ -9037,8 +9031,8 @@ do
                 local r1, r2 = C_HouseExterior.GetCurrentHouseExteriorType()
                 local fields = Reuse.fields(reuse)
 
-                fields.houseExteriorTypeID = Reuse.maybe(fields.houseExteriorTypeID, r1)
-                fields.houseExteriorTypeName = Reuse.maybe(fields.houseExteriorTypeName, r2)
+                fields.houseExteriorTypeID = Reuse.maybe(reuse.houseExteriorTypeID, r1)
+                fields.houseExteriorTypeName = Reuse.maybe(reuse.houseExteriorTypeName, r2)
 
                 return reuse
             end
@@ -9422,7 +9416,7 @@ do
                 local r1, r2 = C_HousingCustomizeMode.GetSelectedDecorPetInfo()
                 local fields = Reuse.fields(reuse)
 
-                fields.petID = Reuse.maybe(fields.petID, r1)
+                fields.petID = Reuse.maybe(reuse.petID, r1)
                 fields.petBehavior = r2
 
                 return reuse
@@ -9474,8 +9468,8 @@ do
                 local r1, r2 = C_HousingDecor.GetAllMaxPlacementBudgets()
                 local fields = Reuse.fields(reuse)
 
-                fields.interiorMaxBudgets = Reuse.maybe(fields.interiorMaxBudgets, r1)
-                fields.exteriorMaxBudgets = Reuse.maybe(fields.exteriorMaxBudgets, r2)
+                fields.interiorMaxBudgets = Reuse.maybe(reuse.interiorMaxBudgets, r1)
+                fields.exteriorMaxBudgets = Reuse.maybe(reuse.exteriorMaxBudgets, r2)
 
                 return reuse
             end
@@ -9497,8 +9491,8 @@ do
                 local r1, r2 = C_HousingDecor.GetAllSpentPlacementBudgets()
                 local fields = Reuse.fields(reuse)
 
-                fields.interiorSpentBudgets = Reuse.maybe(fields.interiorSpentBudgets, r1)
-                fields.exteriorSpentBudgets = Reuse.maybe(fields.exteriorSpentBudgets, r2)
+                fields.interiorSpentBudgets = Reuse.maybe(reuse.interiorSpentBudgets, r1)
+                fields.exteriorSpentBudgets = Reuse.maybe(reuse.exteriorSpentBudgets, r2)
 
                 return reuse
             end
@@ -10431,7 +10425,7 @@ do
                 fields.subclassID = r13
                 fields.bindType = r14
                 fields.expansionID = r15
-                fields.setID = Reuse.maybe(fields.setID, r16)
+                fields.setID = Reuse.maybe(reuse.setID, r16)
                 fields.isCraftingReagent = r17
                 fields.itemDescription = r18
 
@@ -10712,9 +10706,9 @@ do
                 local fields = Reuse.fields(reuse)
 
                 fields.isUnique = r1
-                fields.limitCategoryName = Reuse.maybe(fields.limitCategoryName, r2)
-                fields.limitCategoryCount = Reuse.maybe(fields.limitCategoryCount, r3)
-                fields.limitCategoryID = Reuse.maybe(fields.limitCategoryID, r4)
+                fields.limitCategoryName = Reuse.maybe(reuse.limitCategoryName, r2)
+                fields.limitCategoryCount = Reuse.maybe(reuse.limitCategoryCount, r3)
+                fields.limitCategoryID = Reuse.maybe(reuse.limitCategoryID, r4)
 
                 return Reuse.just(reuse)
             end
@@ -10887,8 +10881,8 @@ do
                 local r1, r2, r3 = C_ItemSocketInfo.GetExistingSocketInfo(index)
                 local fields = Reuse.fields(reuse)
 
-                fields.name = Reuse.maybe(fields.name, r1)
-                fields.icon = Reuse.maybe(fields.icon, r2)
+                fields.name = Reuse.maybe(reuse.name, r1)
+                fields.icon = Reuse.maybe(reuse.icon, r2)
                 fields.gemMatchesSocket = r3
 
                 return reuse
@@ -10912,8 +10906,8 @@ do
                 local r1, r2, r3 = C_ItemSocketInfo.GetNewSocketInfo(index)
                 local fields = Reuse.fields(reuse)
 
-                fields.name = Reuse.maybe(fields.name, r1)
-                fields.icon = Reuse.maybe(fields.icon, r2)
+                fields.name = Reuse.maybe(reuse.name, r1)
+                fields.icon = Reuse.maybe(reuse.icon, r2)
                 fields.gemMatchesSocket = r3
 
                 return reuse
@@ -10937,8 +10931,8 @@ do
                 local r1, r2, r3 = C_ItemSocketInfo.GetSocketItemInfo()
                 local fields = Reuse.fields(reuse)
 
-                fields.name = Reuse.maybe(fields.name, r1)
-                fields.icon = Reuse.maybe(fields.icon, r2)
+                fields.name = Reuse.maybe(reuse.name, r1)
+                fields.icon = Reuse.maybe(reuse.icon, r2)
                 fields.quality = r3
 
                 return reuse
@@ -11278,7 +11272,7 @@ do
                 local r1, r2 = C_LFGInfo.GetRoleCheckDifficultyDetails()
                 local fields = Reuse.fields(reuse)
 
-                fields.maxLevel = Reuse.maybe(fields.maxLevel, r1)
+                fields.maxLevel = Reuse.maybe(reuse.maxLevel, r1)
                 fields.isLevelReduced = r2
 
                 return reuse
@@ -11434,7 +11428,7 @@ do
                 fields.healer = r8
                 fields.damage = r9
                 fields.assignedRole = r10
-                fields.relationship = Reuse.maybe(fields.relationship, r11)
+                fields.relationship = Reuse.maybe(reuse.relationship, r11)
                 fields.dungeonScore = r12
                 fields.pvpItemLevel = r13
                 fields.factionGroup = r14
@@ -12715,7 +12709,7 @@ do
                 fields.sourceType = r6
                 fields.isFavorite = r7
                 fields.isFactionSpecific = r8
-                fields.faction = Reuse.maybe(fields.faction, r9)
+                fields.faction = Reuse.maybe(reuse.faction, r9)
                 fields.shouldHideOnChar = r10
                 fields.isCollected = r11
                 fields.mountID = r12
@@ -12751,7 +12745,7 @@ do
 
                 local fields = Reuse.fields(reuse)
 
-                fields.creatureDisplayInfoID = Reuse.maybe(fields.creatureDisplayInfoID, r1)
+                fields.creatureDisplayInfoID = Reuse.maybe(reuse.creatureDisplayInfoID, r1)
                 fields.description = r2
                 fields.source = r3
                 fields.isSelfMount = r4
@@ -12841,7 +12835,7 @@ do
                 fields.sourceType = r6
                 fields.isFavorite = r7
                 fields.isFactionSpecific = r8
-                fields.faction = Reuse.maybe(fields.faction, r9)
+                fields.faction = Reuse.maybe(reuse.faction, r9)
                 fields.shouldHideOnChar = r10
                 fields.isCollected = r11
                 fields.mountID = r12
@@ -12877,7 +12871,7 @@ do
 
                 local fields = Reuse.fields(reuse)
 
-                fields.creatureDisplayInfoID = Reuse.maybe(fields.creatureDisplayInfoID, r1)
+                fields.creatureDisplayInfoID = Reuse.maybe(reuse.creatureDisplayInfoID, r1)
                 fields.description = r2
                 fields.source = r3
                 fields.isSelfMount = r4
@@ -13086,8 +13080,8 @@ do
                 local r1, r2 = C_MythicPlus.GetSeasonBestForMap(mapChallengeModeID)
                 local fields = Reuse.fields(reuse)
 
-                fields.intimeInfo = Reuse.maybe(fields.intimeInfo, r1)
-                fields.overtimeInfo = Reuse.maybe(fields.overtimeInfo, r2)
+                fields.intimeInfo = Reuse.maybe(reuse.intimeInfo, r1)
+                fields.overtimeInfo = Reuse.maybe(reuse.overtimeInfo, r2)
 
                 return reuse
             end
@@ -13514,7 +13508,7 @@ do
                 local fields = Reuse.fields(reuse)
 
                 fields.stagger = r1
-                fields.staggerAgainstTarget = Reuse.maybe(fields.staggerAgainstTarget, r2)
+                fields.staggerAgainstTarget = Reuse.maybe(reuse.staggerAgainstTarget, r2)
 
                 return reuse
             end
@@ -13697,8 +13691,8 @@ do
                 local fields = Reuse.fields(reuse)
 
                 fields.method = r1
-                fields.masterLootPartyID = Reuse.maybe(fields.masterLootPartyID, r2)
-                fields.masterLooterRaidID = Reuse.maybe(fields.masterLooterRaidID, r3)
+                fields.masterLootPartyID = Reuse.maybe(reuse.masterLootPartyID, r2)
+                fields.masterLooterRaidID = Reuse.maybe(reuse.masterLooterRaidID, r3)
 
                 return reuse
             end
@@ -14548,7 +14542,7 @@ do
 
                 local fields = Reuse.fields(reuse)
 
-                fields.petID = Reuse.maybe(fields.petID, r1)
+                fields.petID = Reuse.maybe(reuse.petID, r1)
                 fields.ability1ID = r2
                 fields.ability2ID = r3
                 fields.ability3ID = r4
@@ -14702,9 +14696,9 @@ do
                 local r1, r2, r3 = C_PlayerInfo.GetClass(playerLocation)
                 local fields = Reuse.fields(reuse)
 
-                fields.className = Reuse.maybe(fields.className, r1)
-                fields.classFilename = Reuse.maybe(fields.classFilename, r2)
-                fields.classID = Reuse.maybe(fields.classID, r3)
+                fields.className = Reuse.maybe(reuse.className, r1)
+                fields.classFilename = Reuse.maybe(reuse.classFilename, r2)
+                fields.classID = Reuse.maybe(reuse.classID, r3)
 
                 return reuse
             end
@@ -15061,9 +15055,9 @@ do
 
                 fields.honor = r1
                 fields.experience = r2
-                fields.itemRewards = Reuse.maybe(fields.itemRewards, r3)
-                fields.currencyRewards = Reuse.maybe(fields.currencyRewards, r4)
-                fields.roleShortageBonus = Reuse.maybe(fields.roleShortageBonus, r5)
+                fields.itemRewards = Reuse.maybe(reuse.itemRewards, r3)
+                fields.currencyRewards = Reuse.maybe(reuse.currencyRewards, r4)
+                fields.roleShortageBonus = Reuse.maybe(reuse.roleShortageBonus, r5)
 
                 return Reuse.just(reuse)
             end
@@ -15084,9 +15078,9 @@ do
 
                 fields.honor = r1
                 fields.experience = r2
-                fields.itemRewards = Reuse.maybe(fields.itemRewards, r3)
-                fields.currencyRewards = Reuse.maybe(fields.currencyRewards, r4)
-                fields.roleShortageBonus = Reuse.maybe(fields.roleShortageBonus, r5)
+                fields.itemRewards = Reuse.maybe(reuse.itemRewards, r3)
+                fields.currencyRewards = Reuse.maybe(reuse.currencyRewards, r4)
+                fields.roleShortageBonus = Reuse.maybe(reuse.roleShortageBonus, r5)
 
                 return reuse
             end
@@ -15122,8 +15116,8 @@ do
                 local r1, r2, r3 = C_PvP.GetBattlefieldFlagPosition(flagIndex, uiMapId)
                 local fields = Reuse.fields(reuse)
 
-                fields.uiPosx = Reuse.maybe(fields.uiPosx, r1)
-                fields.uiPosy = Reuse.maybe(fields.uiPosy, r2)
+                fields.uiPosx = Reuse.maybe(reuse.uiPosx, r1)
+                fields.uiPosy = Reuse.maybe(reuse.uiPosy, r2)
                 fields.flagTexture = r3
 
                 return reuse
@@ -15177,9 +15171,9 @@ do
 
                 fields.honor = r1
                 fields.experience = r2
-                fields.itemRewards = Reuse.maybe(fields.itemRewards, r3)
-                fields.currencyRewards = Reuse.maybe(fields.currencyRewards, r4)
-                fields.roleShortageBonus = Reuse.maybe(fields.roleShortageBonus, r5)
+                fields.itemRewards = Reuse.maybe(reuse.itemRewards, r3)
+                fields.currencyRewards = Reuse.maybe(reuse.currencyRewards, r4)
+                fields.roleShortageBonus = Reuse.maybe(reuse.roleShortageBonus, r5)
                 fields.hasWon = r6
 
                 return Reuse.just(reuse)
@@ -15272,9 +15266,9 @@ do
 
                 fields.honor = r1
                 fields.experience = r2
-                fields.itemRewards = Reuse.maybe(fields.itemRewards, r3)
-                fields.currencyRewards = Reuse.maybe(fields.currencyRewards, r4)
-                fields.roleShortageBonus = Reuse.maybe(fields.roleShortageBonus, r5)
+                fields.itemRewards = Reuse.maybe(reuse.itemRewards, r3)
+                fields.currencyRewards = Reuse.maybe(reuse.currencyRewards, r4)
+                fields.roleShortageBonus = Reuse.maybe(reuse.roleShortageBonus, r5)
 
                 return reuse
             end
@@ -15295,9 +15289,9 @@ do
 
                 fields.honor = r1
                 fields.experience = r2
-                fields.itemRewards = Reuse.maybe(fields.itemRewards, r3)
-                fields.currencyRewards = Reuse.maybe(fields.currencyRewards, r4)
-                fields.roleShortageBonus = Reuse.maybe(fields.roleShortageBonus, r5)
+                fields.itemRewards = Reuse.maybe(reuse.itemRewards, r3)
+                fields.currencyRewards = Reuse.maybe(reuse.currencyRewards, r4)
+                fields.roleShortageBonus = Reuse.maybe(reuse.roleShortageBonus, r5)
 
                 return reuse
             end
@@ -15318,9 +15312,9 @@ do
 
                 fields.honor = r1
                 fields.experience = r2
-                fields.itemRewards = Reuse.maybe(fields.itemRewards, r3)
-                fields.currencyRewards = Reuse.maybe(fields.currencyRewards, r4)
-                fields.roleShortageBonus = Reuse.maybe(fields.roleShortageBonus, r5)
+                fields.itemRewards = Reuse.maybe(reuse.itemRewards, r3)
+                fields.currencyRewards = Reuse.maybe(reuse.currencyRewards, r4)
+                fields.roleShortageBonus = Reuse.maybe(reuse.roleShortageBonus, r5)
 
                 return reuse
             end
@@ -15341,9 +15335,9 @@ do
 
                 fields.honor = r1
                 fields.experience = r2
-                fields.itemRewards = Reuse.maybe(fields.itemRewards, r3)
-                fields.currencyRewards = Reuse.maybe(fields.currencyRewards, r4)
-                fields.roleShortageBonus = Reuse.maybe(fields.roleShortageBonus, r5)
+                fields.itemRewards = Reuse.maybe(reuse.itemRewards, r3)
+                fields.currencyRewards = Reuse.maybe(reuse.currencyRewards, r4)
+                fields.roleShortageBonus = Reuse.maybe(reuse.roleShortageBonus, r5)
 
                 return reuse
             end
@@ -15364,9 +15358,9 @@ do
 
                 fields.honor = r1
                 fields.experience = r2
-                fields.itemRewards = Reuse.maybe(fields.itemRewards, r3)
-                fields.currencyRewards = Reuse.maybe(fields.currencyRewards, r4)
-                fields.roleShortageBonus = Reuse.maybe(fields.roleShortageBonus, r5)
+                fields.itemRewards = Reuse.maybe(reuse.itemRewards, r3)
+                fields.currencyRewards = Reuse.maybe(reuse.currencyRewards, r4)
+                fields.roleShortageBonus = Reuse.maybe(reuse.roleShortageBonus, r5)
 
                 return reuse
             end
@@ -15387,9 +15381,9 @@ do
 
                 fields.honor = r1
                 fields.experience = r2
-                fields.itemRewards = Reuse.maybe(fields.itemRewards, r3)
-                fields.currencyRewards = Reuse.maybe(fields.currencyRewards, r4)
-                fields.roleShortageBonus = Reuse.maybe(fields.roleShortageBonus, r5)
+                fields.itemRewards = Reuse.maybe(reuse.itemRewards, r3)
+                fields.currencyRewards = Reuse.maybe(reuse.currencyRewards, r4)
+                fields.roleShortageBonus = Reuse.maybe(reuse.roleShortageBonus, r5)
 
                 return reuse
             end
@@ -15410,9 +15404,9 @@ do
 
                 fields.honor = r1
                 fields.experience = r2
-                fields.itemRewards = Reuse.maybe(fields.itemRewards, r3)
-                fields.currencyRewards = Reuse.maybe(fields.currencyRewards, r4)
-                fields.roleShortageBonus = Reuse.maybe(fields.roleShortageBonus, r5)
+                fields.itemRewards = Reuse.maybe(reuse.itemRewards, r3)
+                fields.currencyRewards = Reuse.maybe(reuse.currencyRewards, r4)
+                fields.roleShortageBonus = Reuse.maybe(reuse.roleShortageBonus, r5)
 
                 return reuse
             end
@@ -15461,7 +15455,7 @@ do
                 local fields = Reuse.fields(reuse)
 
                 fields.tierID = r1
-                fields.nextTierID = Reuse.maybe(fields.nextTierID, r2)
+                fields.nextTierID = Reuse.maybe(reuse.nextTierID, r2)
 
                 return reuse
             end
@@ -15528,7 +15522,7 @@ do
 
                 fields.pvpType = r1
                 fields.isSubZonePvP = r2
-                fields.factionName = Reuse.maybe(fields.factionName, r3)
+                fields.factionName = Reuse.maybe(reuse.factionName, r3)
 
                 return Reuse.just(reuse)
             end
@@ -15931,7 +15925,7 @@ do
                 fields.portraitGiverText = r2
                 fields.portraitGiverName = r3
                 fields.portraitGiverMount = r4
-                fields.portraitGiverModelSceneID = Reuse.maybe(fields.portraitGiverModelSceneID, r5)
+                fields.portraitGiverModelSceneID = Reuse.maybe(reuse.portraitGiverModelSceneID, r5)
 
                 return Reuse.just(reuse)
             end
@@ -16416,7 +16410,7 @@ do
                 local fields = Reuse.fields(reuse)
 
                 fields.uiCameraID = r1
-                fields.altHandUICameraID = Reuse.maybe(fields.altHandUICameraID, r2)
+                fields.altHandUICameraID = Reuse.maybe(reuse.altHandUICameraID, r2)
 
                 return Reuse.just(reuse)
             end
@@ -16453,11 +16447,11 @@ do
                 local fields = Reuse.fields(reuse)
 
                 fields.itemID = r1
-                fields.altItemID = Reuse.maybe(fields.altItemID, r2)
+                fields.altItemID = Reuse.maybe(reuse.altItemID, r2)
                 fields.artifactAppearanceID = r3
                 fields.appearanceModID = r4
-                fields.itemAppearanceID = Reuse.maybe(fields.itemAppearanceID, r5)
-                fields.altItemAppearanceID = Reuse.maybe(fields.altItemAppearanceID, r6)
+                fields.itemAppearanceID = Reuse.maybe(reuse.itemAppearanceID, r5)
+                fields.altItemAppearanceID = Reuse.maybe(reuse.altItemAppearanceID, r6)
                 fields.altOnTop = r7
 
                 return Reuse.just(reuse)
@@ -16989,7 +16983,7 @@ do
                 local fields = Reuse.fields(reuse)
 
                 fields.result = r1
-                fields.errorDescription = Reuse.maybe(fields.errorDescription, r2)
+                fields.errorDescription = Reuse.maybe(reuse.errorDescription, r2)
 
                 return reuse
             end
@@ -17006,7 +17000,7 @@ do
                 local fields = Reuse.fields(reuse)
 
                 fields.result = r1
-                fields.errorDescription = Reuse.maybe(fields.errorDescription, r2)
+                fields.errorDescription = Reuse.maybe(reuse.errorDescription, r2)
 
                 return reuse
             end
@@ -17282,13 +17276,13 @@ do
                 local fields = Reuse.fields(reuse)
 
                 fields.specId = r1
-                fields.name = Reuse.maybe(fields.name, r2)
-                fields.description = Reuse.maybe(fields.description, r3)
-                fields.icon = Reuse.maybe(fields.icon, r4)
-                fields.role = Reuse.maybe(fields.role, r5)
-                fields.primaryStat = Reuse.maybe(fields.primaryStat, r6)
+                fields.name = Reuse.maybe(reuse.name, r2)
+                fields.description = Reuse.maybe(reuse.description, r3)
+                fields.icon = Reuse.maybe(reuse.icon, r4)
+                fields.role = Reuse.maybe(reuse.role, r5)
+                fields.primaryStat = Reuse.maybe(reuse.primaryStat, r6)
                 fields.pointsSpent = r7
-                fields.background = Reuse.maybe(fields.background, r8)
+                fields.background = Reuse.maybe(reuse.background, r8)
                 fields.previewPointsSpent = r9
                 fields.isUnlocked = r10
 
@@ -17382,8 +17376,8 @@ do
 
                 local fields = Reuse.fields(reuse)
 
-                fields.spellID = Reuse.maybe(fields.spellID, r1)
-                fields.itemID = Reuse.maybe(fields.itemID, r2)
+                fields.spellID = Reuse.maybe(reuse.spellID, r1)
+                fields.itemID = Reuse.maybe(reuse.itemID, r2)
 
                 return Reuse.just(reuse)
             end
@@ -17595,7 +17589,7 @@ do
 
                 fields.iconID = r1
                 fields.originalIconID = r2
-                fields.conditionalIconID = Reuse.maybe(fields.conditionalIconID, r3)
+                fields.conditionalIconID = Reuse.maybe(reuse.conditionalIconID, r3)
 
                 return Reuse.just(reuse)
             end
@@ -18029,7 +18023,7 @@ do
 
                 fields.itemType = r1
                 fields.actionID = r2
-                fields.spellID = Reuse.maybe(fields.spellID, r3)
+                fields.spellID = Reuse.maybe(reuse.spellID, r3)
 
                 return Reuse.just(reuse)
             end
@@ -18408,9 +18402,9 @@ do
                 local fields = Reuse.fields(reuse)
 
                 fields.questTitle = r1
-                fields.factionID = Reuse.maybe(fields.factionID, r2)
-                fields.capped = Reuse.maybe(fields.capped, r3)
-                fields.displayAsObjective = Reuse.maybe(fields.displayAsObjective, r4)
+                fields.factionID = Reuse.maybe(reuse.factionID, r2)
+                fields.capped = Reuse.maybe(reuse.capped, r3)
+                fields.displayAsObjective = Reuse.maybe(reuse.displayAsObjective, r4)
 
                 return Reuse.just(reuse)
             end
@@ -19521,8 +19515,8 @@ do
                 local r1, r2 = C_TradeSkillUI.GetOriginalCraftRecipeID(itemGUID)
                 local fields = Reuse.fields(reuse)
 
-                fields.recipeID = Reuse.maybe(fields.recipeID, r1)
-                fields.skillLineAbilityID = Reuse.maybe(fields.skillLineAbilityID, r2)
+                fields.recipeID = Reuse.maybe(reuse.recipeID, r1)
+                fields.skillLineAbilityID = Reuse.maybe(reuse.skillLineAbilityID, r2)
 
                 return reuse
             end
@@ -19783,8 +19777,8 @@ do
 
                 fields.flags = r1
                 fields.type = r2
-                fields.currencyTypesID = Reuse.maybe(fields.currencyTypesID, r3)
-                fields.icon = Reuse.maybe(fields.icon, r4)
+                fields.currencyTypesID = Reuse.maybe(reuse.currencyTypesID, r3)
+                fields.icon = Reuse.maybe(reuse.icon, r4)
 
                 return reuse
             end
@@ -20123,7 +20117,7 @@ do
 
                 fields.name = r1
                 fields.hyperlink = r2
-                fields.sourceText = Reuse.maybe(fields.sourceText, r3)
+                fields.sourceText = Reuse.maybe(reuse.sourceText, r3)
 
                 return Reuse.just(reuse)
             end
@@ -20410,7 +20404,7 @@ do
                 local fields = Reuse.fields(reuse)
 
                 fields.options = r1
-                fields.artifactOptions = Reuse.maybe(fields.artifactOptions, r2)
+                fields.artifactOptions = Reuse.maybe(reuse.artifactOptions, r2)
 
                 return Reuse.just(reuse)
             end
@@ -20599,8 +20593,8 @@ do
                 local r1, r2 = C_TransmogSets.GetCameraIDs()
                 local fields = Reuse.fields(reuse)
 
-                fields.detailsCameraID = Reuse.maybe(fields.detailsCameraID, r1)
-                fields.vendorCameraID = Reuse.maybe(fields.vendorCameraID, r2)
+                fields.detailsCameraID = Reuse.maybe(reuse.detailsCameraID, r1)
+                fields.vendorCameraID = Reuse.maybe(reuse.vendorCameraID, r2)
 
                 return reuse
             end
@@ -21499,7 +21493,7 @@ do
                 local fields = Reuse.fields(reuse)
 
                 fields.vignettePosition = r1
-                fields.vignetteFacing = Reuse.maybe(fields.vignetteFacing, r2)
+                fields.vignetteFacing = Reuse.maybe(reuse.vignetteFacing, r2)
 
                 return Reuse.just(reuse)
             end
@@ -21822,9 +21816,9 @@ do
                 local fields = Reuse.fields(reuse)
 
                 fields.hasSeasonData = r1
-                fields.nextActivityTierID = Reuse.maybe(fields.nextActivityTierID, r2)
-                fields.nextLevel = Reuse.maybe(fields.nextLevel, r3)
-                fields.itemLevel = Reuse.maybe(fields.itemLevel, r4)
+                fields.nextActivityTierID = Reuse.maybe(reuse.nextActivityTierID, r2)
+                fields.nextLevel = Reuse.maybe(reuse.nextLevel, r3)
+                fields.itemLevel = Reuse.maybe(reuse.itemLevel, r4)
 
                 return reuse
             end
@@ -21845,8 +21839,8 @@ do
                 local fields = Reuse.fields(reuse)
 
                 fields.hasSeasonData = r1
-                fields.nextMythicPlusLevel = Reuse.maybe(fields.nextMythicPlusLevel, r2)
-                fields.itemLevel = Reuse.maybe(fields.itemLevel, r3)
+                fields.nextMythicPlusLevel = Reuse.maybe(reuse.nextMythicPlusLevel, r2)
+                fields.itemLevel = Reuse.maybe(reuse.itemLevel, r3)
 
                 return reuse
             end
@@ -22033,7 +22027,7 @@ do
                 local r1, r2, r3, r4, r5, r6, r7 = BNGetInfo()
                 local fields = Reuse.fields(reuse)
 
-                fields.presenceID = Reuse.maybe(fields.presenceID, r1)
+                fields.presenceID = Reuse.maybe(reuse.presenceID, r1)
                 fields.battleTag = r2
                 fields.toonID = r3
                 fields.currentBroadcast = r4
@@ -22453,9 +22447,9 @@ do
                 local fields = Reuse.fields(reuse)
 
                 fields.sectionID = r1
-                fields.parent1SectionID = Reuse.maybe(fields.parent1SectionID, r2)
-                fields.parent2SectionID = Reuse.maybe(fields.parent2SectionID, r3)
-                fields.rootSectionID = Reuse.maybe(fields.rootSectionID, r4)
+                fields.parent1SectionID = Reuse.maybe(reuse.parent1SectionID, r2)
+                fields.parent2SectionID = Reuse.maybe(reuse.parent2SectionID, r3)
+                fields.rootSectionID = Reuse.maybe(reuse.rootSectionID, r4)
 
                 return reuse
             end
@@ -22491,9 +22485,9 @@ do
                 local fields = Reuse.fields(reuse)
 
                 fields.instanceID = r1
-                fields.encounterID = Reuse.maybe(fields.encounterID, r2)
-                fields.sectionID = Reuse.maybe(fields.sectionID, r3)
-                fields.tierIndex = Reuse.maybe(fields.tierIndex, r4)
+                fields.encounterID = Reuse.maybe(reuse.encounterID, r2)
+                fields.sectionID = Reuse.maybe(reuse.sectionID, r3)
+                fields.tierIndex = Reuse.maybe(reuse.tierIndex, r4)
 
                 return reuse
             end
@@ -22942,16 +22936,16 @@ do
                 local fields = Reuse.fields(reuse)
 
                 fields.status = r1
-                fields.mapName = Reuse.maybe(fields.mapName, r2)
+                fields.mapName = Reuse.maybe(reuse.mapName, r2)
                 fields.teamSize = r3
                 fields.registeredMatch = r4
                 fields.suspendedQueue = r5
-                fields.queueType = Reuse.maybe(fields.queueType, r6)
-                fields.gameType = Reuse.maybe(fields.gameType, r7)
-                fields.role = Reuse.maybe(fields.role, r8)
-                fields.asGroup = Reuse.maybe(fields.asGroup, r9)
-                fields.shortDescription = Reuse.maybe(fields.shortDescription, r10)
-                fields.longDescription = Reuse.maybe(fields.longDescription, r11)
+                fields.queueType = Reuse.maybe(reuse.queueType, r6)
+                fields.gameType = Reuse.maybe(reuse.gameType, r7)
+                fields.role = Reuse.maybe(reuse.role, r8)
+                fields.asGroup = Reuse.maybe(reuse.asGroup, r9)
+                fields.shortDescription = Reuse.maybe(reuse.shortDescription, r10)
+                fields.longDescription = Reuse.maybe(reuse.longDescription, r11)
                 fields.isSoloQueue = r12
 
                 return reuse
@@ -23048,13 +23042,13 @@ do
                 local r1, r2, r3, r4, r5, r6, r7 = GetBuybackItemInfo(slotIndex)
                 local fields = Reuse.fields(reuse)
 
-                fields.name = Reuse.maybe(fields.name, r1)
-                fields.icon = Reuse.maybe(fields.icon, r2)
+                fields.name = Reuse.maybe(reuse.name, r1)
+                fields.icon = Reuse.maybe(reuse.icon, r2)
                 fields.price = r3
                 fields.quantity = r4
                 fields.numAvailable = r5
                 fields.isUsable = r6
-                fields.isBound = Reuse.maybe(fields.isBound, r7)
+                fields.isBound = Reuse.maybe(reuse.isBound, r7)
 
                 return reuse
             end
@@ -23166,10 +23160,10 @@ do
 
                 fields.name = r1
                 fields.header = r2
-                fields.collapsed = Reuse.maybe(fields.collapsed, r3)
-                fields.channelNumber = Reuse.maybe(fields.channelNumber, r4)
-                fields.count = Reuse.maybe(fields.count, r5)
-                fields.active = Reuse.maybe(fields.active, r6)
+                fields.collapsed = Reuse.maybe(reuse.collapsed, r3)
+                fields.channelNumber = Reuse.maybe(reuse.channelNumber, r4)
+                fields.count = Reuse.maybe(reuse.count, r5)
+                fields.active = Reuse.maybe(reuse.active, r6)
                 fields.category = r7
                 fields.channelType = r8
 
@@ -23426,10 +23420,10 @@ do
                 fields.isChallengeMode = r4
                 fields.displayHeroic = r5
                 fields.displayMythic = r6
-                fields.toggleDifficultyID = Reuse.maybe(fields.toggleDifficultyID, r7)
+                fields.toggleDifficultyID = Reuse.maybe(reuse.toggleDifficultyID, r7)
                 fields.isLFR = r8
-                fields.minPlayers = Reuse.maybe(fields.minPlayers, r9)
-                fields.maxPlayers = Reuse.maybe(fields.maxPlayers, r10)
+                fields.minPlayers = Reuse.maybe(reuse.minPlayers, r9)
+                fields.maxPlayers = Reuse.maybe(reuse.maxPlayers, r10)
                 fields.isUserSelectable = r11
 
                 return reuse
@@ -23519,7 +23513,7 @@ do
                 local fields = Reuse.fields(reuse)
 
                 fields.isExpansionTrialAccount = r1
-                fields.expansionTrialRemainingSeconds = Reuse.maybe(fields.expansionTrialRemainingSeconds, r2)
+                fields.expansionTrialRemainingSeconds = Reuse.maybe(reuse.expansionTrialRemainingSeconds, r2)
 
                 return reuse
             end
@@ -23685,8 +23679,8 @@ do
                 local fields = Reuse.fields(reuse)
 
                 fields.errorName = r1
-                fields.soundKitID = Reuse.maybe(fields.soundKitID, r2)
-                fields.voiceID = Reuse.maybe(fields.voiceID, r3)
+                fields.soundKitID = Reuse.maybe(reuse.soundKitID, r2)
+                fields.voiceID = Reuse.maybe(reuse.voiceID, r3)
 
                 return Reuse.just(reuse)
             end
@@ -23868,7 +23862,7 @@ do
                 fields.guildName = r1
                 fields.guildRankName = r2
                 fields.guildRankIndex = r3
-                fields.realm = Reuse.maybe(fields.realm, r4)
+                fields.realm = Reuse.maybe(reuse.realm, r4)
 
                 return reuse
             end
@@ -24141,9 +24135,9 @@ do
                 local r1, r2, r3, r4, r5, r6, r7, r8, r9, r10, r11, r12 = GetInboxInvoiceInfo(index)
                 local fields = Reuse.fields(reuse)
 
-                fields.invoiceType = Reuse.maybe(fields.invoiceType, r1)
-                fields.itemName = Reuse.maybe(fields.itemName, r2)
-                fields.playerName = Reuse.maybe(fields.playerName, r3)
+                fields.invoiceType = Reuse.maybe(reuse.invoiceType, r1)
+                fields.itemName = Reuse.maybe(reuse.itemName, r2)
+                fields.playerName = Reuse.maybe(reuse.playerName, r3)
                 fields.bid = r4
                 fields.buyout = r5
                 fields.deposit = r6
@@ -24298,10 +24292,10 @@ do
                 fields.difficultyName = r4
                 fields.maxPlayers = r5
                 fields.dynamicDifficulty = r6
-                fields.isDynamic = Reuse.maybe(fields.isDynamic, r7)
+                fields.isDynamic = Reuse.maybe(reuse.isDynamic, r7)
                 fields.instanceID = r8
                 fields.instanceGroupSize = r9
-                fields.lfgDungeonID = Reuse.maybe(fields.lfgDungeonID, r10)
+                fields.lfgDungeonID = Reuse.maybe(reuse.lfgDungeonID, r10)
                 fields.hasWorldTier = r11
 
                 return reuse
@@ -24894,9 +24888,9 @@ do
                 local r1, r2, r3 = GetLatestThreeSenders()
                 local fields = Reuse.fields(reuse)
 
-                fields.sender1 = Reuse.maybe(fields.sender1, r1)
-                fields.sender2 = Reuse.maybe(fields.sender2, r2)
-                fields.sender3 = Reuse.maybe(fields.sender3, r3)
+                fields.sender1 = Reuse.maybe(reuse.sender1, r1)
+                fields.sender2 = Reuse.maybe(reuse.sender2, r2)
+                fields.sender3 = Reuse.maybe(reuse.sender3, r3)
 
                 return reuse
             end
@@ -25242,8 +25236,8 @@ do
                 local r1, r2 = GetNextAchievement(achievementID)
                 local fields = Reuse.fields(reuse)
 
-                fields.nextID = Reuse.maybe(fields.nextID, r1)
-                fields.completed = Reuse.maybe(fields.completed, r2)
+                fields.nextID = Reuse.maybe(reuse.nextID, r1)
+                fields.completed = Reuse.maybe(reuse.completed, r2)
 
                 return reuse
             end
@@ -25587,7 +25581,7 @@ do
                 fields.sex = r5
                 fields.name = r6
                 fields.realmName = r7
-                fields.level = Reuse.maybe(fields.level, r8)
+                fields.level = Reuse.maybe(reuse.level, r8)
 
                 return Reuse.just(reuse)
             end
@@ -25914,7 +25908,7 @@ do
                 local r1, r2, r3, r4 = GetQuestLogSpecialItemInfo(questLogIndex)
                 local fields = Reuse.fields(reuse)
 
-                fields.link = Reuse.maybe(fields.link, r1)
+                fields.link = Reuse.maybe(reuse.link, r1)
                 fields.item = r2
                 fields.charges = r3
                 fields.showItemWhenComplete = r4
@@ -26046,7 +26040,7 @@ do
                 fields.level = r4
                 fields.class = r5
                 fields.fileName = r6
-                fields.zone = Reuse.maybe(fields.zone, r7)
+                fields.zone = Reuse.maybe(reuse.zone, r7)
                 fields.online = r8
                 fields.isDead = r9
                 fields.role = r10
@@ -26091,7 +26085,7 @@ do
                 local fields = Reuse.fields(reuse)
 
                 fields.repairAllCost = r1
-                fields.canRepair = Reuse.maybe(fields.canRepair, r2)
+                fields.canRepair = Reuse.maybe(reuse.canRepair, r2)
 
                 return reuse
             end
@@ -26452,8 +26446,8 @@ do
                 fields.role = r5
                 fields.recommended = r6
                 fields.allowedForBoost = r7
-                fields.masterySpell1 = Reuse.maybe(fields.masterySpell1, r8)
-                fields.masterySpell2 = Reuse.maybe(fields.masterySpell2, r9)
+                fields.masterySpell1 = Reuse.maybe(reuse.masterySpell1, r8)
+                fields.masterySpell2 = Reuse.maybe(reuse.masterySpell2, r9)
 
                 return reuse
             end
@@ -26487,8 +26481,8 @@ do
                 fields.role = r5
                 fields.recommended = r6
                 fields.allowedForBoost = r7
-                fields.masterySpell1 = Reuse.maybe(fields.masterySpell1, r8)
-                fields.masterySpell2 = Reuse.maybe(fields.masterySpell2, r9)
+                fields.masterySpell1 = Reuse.maybe(reuse.masterySpell1, r8)
+                fields.masterySpell2 = Reuse.maybe(reuse.masterySpell2, r9)
 
                 return reuse
             end
@@ -26894,7 +26888,7 @@ do
                 local r1, r2, r3 = GetTrainerServiceSkillReq(index)
                 local fields = Reuse.fields(reuse)
 
-                fields.skillName = Reuse.maybe(fields.skillName, r1)
+                fields.skillName = Reuse.maybe(reuse.skillName, r1)
                 fields.skillLevel = r2
                 fields.hasReq = r3
 
@@ -26964,9 +26958,9 @@ do
                 local r1, r2, r3 = GetUnitPowerBarStrings(unitToken)
                 local fields = Reuse.fields(reuse)
 
-                fields.name = Reuse.maybe(fields.name, r1)
-                fields.tooltip = Reuse.maybe(fields.tooltip, r2)
-                fields.cost = Reuse.maybe(fields.cost, r3)
+                fields.name = Reuse.maybe(reuse.name, r1)
+                fields.tooltip = Reuse.maybe(reuse.tooltip, r2)
+                fields.cost = Reuse.maybe(reuse.cost, r3)
 
                 return reuse
             end
@@ -26983,9 +26977,9 @@ do
                 local r1, r2, r3 = GetUnitPowerBarStringsByID(barID)
                 local fields = Reuse.fields(reuse)
 
-                fields.name = Reuse.maybe(fields.name, r1)
-                fields.tooltip = Reuse.maybe(fields.tooltip, r2)
-                fields.cost = Reuse.maybe(fields.cost, r3)
+                fields.name = Reuse.maybe(reuse.name, r1)
+                fields.tooltip = Reuse.maybe(reuse.tooltip, r2)
+                fields.cost = Reuse.maybe(reuse.cost, r3)
 
                 return reuse
             end
@@ -27173,7 +27167,7 @@ do
                 local fields = Reuse.fields(reuse)
 
                 fields.status = r1
-                fields.mapName = Reuse.maybe(fields.mapName, r2)
+                fields.mapName = Reuse.maybe(reuse.mapName, r2)
                 fields.queueID = r3
                 fields.expireTime = r4
                 fields.averageWaitTime = r5
@@ -27352,7 +27346,7 @@ do
                 local fields = Reuse.fields(reuse)
 
                 fields.type = r1
-                fields.name = Reuse.maybe(fields.name, r2)
+                fields.name = Reuse.maybe(reuse.name, r2)
 
                 return reuse
             end
@@ -27588,8 +27582,8 @@ do
                 local r1, r2 = SplitTextIntoHeaderAndNonHeader(text)
                 local fields = Reuse.fields(reuse)
 
-                fields.header = Reuse.maybe(fields.header, r1)
-                fields.nonHeader = Reuse.maybe(fields.nonHeader, r2)
+                fields.header = Reuse.maybe(reuse.header, r1)
+                fields.nonHeader = Reuse.maybe(reuse.nonHeader, r2)
 
                 return reuse
             end
@@ -27681,8 +27675,8 @@ do
                 local fields = Reuse.fields(reuse)
 
                 fields.attackSpeed = r1
-                fields.offhandAttackSpeed = Reuse.maybe(fields.offhandAttackSpeed, r2)
-                fields.rangedAttackSpeed = Reuse.maybe(fields.rangedAttackSpeed, r3)
+                fields.offhandAttackSpeed = Reuse.maybe(reuse.offhandAttackSpeed, r2)
+                fields.rangedAttackSpeed = Reuse.maybe(reuse.rangedAttackSpeed, r3)
 
                 return reuse
             end
@@ -27738,9 +27732,9 @@ do
                 fields.endTimeMs = r5
                 fields.isTradeskill = r6
                 fields.castID = r7
-                fields.notInterruptible = Reuse.maybe(fields.notInterruptible, r8)
+                fields.notInterruptible = Reuse.maybe(reuse.notInterruptible, r8)
                 fields.castingSpellID = r9
-                fields.castBarID = Reuse.maybe(fields.castBarID, r10)
+                fields.castBarID = Reuse.maybe(reuse.castBarID, r10)
                 fields.delayTimeMs = r11
 
                 return reuse
@@ -27778,11 +27772,11 @@ do
                 fields.startTimeMs = r4
                 fields.endTimeMs = r5
                 fields.isTradeskill = r6
-                fields.notInterruptible = Reuse.maybe(fields.notInterruptible, r7)
+                fields.notInterruptible = Reuse.maybe(reuse.notInterruptible, r7)
                 fields.spellID = r8
                 fields.isEmpowered = r9
                 fields.numEmpowerStages = r10
-                fields.castBarID = Reuse.maybe(fields.castBarID, r11)
+                fields.castBarID = Reuse.maybe(reuse.castBarID, r11)
 
                 return reuse
             end
@@ -28656,7 +28650,7 @@ do
                 local fields = Reuse.fields(reuse)
 
                 fields.isSecure = r1
-                fields.taint = Reuse.maybe(fields.taint, r2)
+                fields.taint = Reuse.maybe(reuse.taint, r2)
 
                 return reuse
             end
@@ -29992,6 +29986,9 @@ do
             local function uncheckedDeferred(deferred)
                 return deferred
             end
+            local function uncheckedBurstDeferred(deferred)
+                return deferred
+            end
             local function uncheckedBurstTask(task)
                 return task
             end
@@ -30010,7 +30007,7 @@ do
                 return deferred.task
             end
             local function nextBurstAny(event, seconds, read)
-                local deferred = uncheckedDeferred(Task.withResolvers())
+                local deferred = uncheckedBurstDeferred(Task.withResolvers())
                 local burst = {}
                 local count = 0
                 local unsubscribe
@@ -30998,7 +30995,7 @@ do
                 local r1, r2, r3 = object:GetFont()
                 local fields = Reuse.fields(reuse)
 
-                fields.fontFile = Reuse.maybe(fields.fontFile, r1)
+                fields.fontFile = Reuse.maybe(reuse.fontFile, r1)
                 fields.fontHeight = r2
                 fields.flags = r3
 
@@ -32673,8 +32670,8 @@ do
                 local r1, r2 = object:UpdateMouseOverTooltip(x, y)
                 local fields = Reuse.fields(reuse)
 
-                fields.questID = Reuse.maybe(fields.questID, r1)
-                fields.numObjectives = Reuse.maybe(fields.numObjectives, r2)
+                fields.questID = Reuse.maybe(reuse.questID, r1)
+                fields.numObjectives = Reuse.maybe(reuse.numObjectives, r2)
 
                 return reuse
             end
@@ -33879,7 +33876,7 @@ do
             local Widgets = __DARKLUA_BUNDLE_MODULES.c4()
 
             return {
-                version = '0.6.1',
+                version = '0.6.2',
                 Api = Api,
                 Widgets = Widgets,
                 Combat = Combat,

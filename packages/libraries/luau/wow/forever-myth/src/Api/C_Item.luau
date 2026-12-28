@@ -411,7 +411,7 @@ function Wrappers.GetItemInfoInto(reuse: GetItemInfoResults, itemInfo: ItemInfo)
 	fields.subclassID = r13
 	fields.bindType = r14
 	fields.expansionID = r15
-	fields.setID = Reuse.maybe(fields.setID, r16)
+	fields.setID = Reuse.maybe(reuse.setID, r16)
 	fields.isCraftingReagent = r17
 	fields.itemDescription = r18
 	return Reuse.just(reuse)
@@ -724,9 +724,9 @@ function Wrappers.GetItemUniquenessByIDInto(
 	end
 	local fields = Reuse.fields(reuse)
 	fields.isUnique = r1
-	fields.limitCategoryName = Reuse.maybe(fields.limitCategoryName, r2)
-	fields.limitCategoryCount = Reuse.maybe(fields.limitCategoryCount, r3)
-	fields.limitCategoryID = Reuse.maybe(fields.limitCategoryID, r4)
+	fields.limitCategoryName = Reuse.maybe(reuse.limitCategoryName, r2)
+	fields.limitCategoryCount = Reuse.maybe(reuse.limitCategoryCount, r3)
+	fields.limitCategoryID = Reuse.maybe(reuse.limitCategoryID, r4)
 	return Reuse.just(reuse)
 end
 

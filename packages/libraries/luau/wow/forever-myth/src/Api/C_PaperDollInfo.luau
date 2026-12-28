@@ -153,7 +153,7 @@ function Wrappers.GetStaggerPercentageInto(
 	local r1, r2 = C_PaperDollInfo.GetStaggerPercentage(unit)
 	local fields = Reuse.fields(reuse)
 	fields.stagger = r1
-	fields.staggerAgainstTarget = Reuse.maybe(fields.staggerAgainstTarget, r2)
+	fields.staggerAgainstTarget = Reuse.maybe(reuse.staggerAgainstTarget, r2)
 	return reuse
 end
 

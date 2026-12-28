@@ -1,5 +1,5 @@
 --!strict
-export type Handler = (...any) -> ()
+export type Handler = (...unknown) -> ()
 export type Unsubscribe = () -> ()
 
 type Subscription = { handler: Handler, active: boolean }
@@ -9,7 +9,7 @@ local Listener = {}
 local subscriptionsByEvent: { [string]: { Subscription } } = {}
 local listener: Frame? = nil
 
-local function dispatch(event: string, ...: any)
+local function dispatch(event: string, ...: unknown)
 	local subscriptions = subscriptionsByEvent[event]
 	if subscriptions == nil then
 		return
@@ -33,7 +33,7 @@ local function ensureListener(): Frame
 		return existing
 	end
 	local frame = CreateFrame("Frame")
-	frame:SetScript("OnEvent", function(_self: Frame, event: unknown, ...: any)
+	frame:SetScript("OnEvent", function(_self: Frame, event: unknown, ...: unknown)
 		if type(event) == "string" then
 			dispatch(event, ...)
 		end

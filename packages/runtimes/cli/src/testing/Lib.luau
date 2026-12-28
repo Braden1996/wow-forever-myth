@@ -1,16 +1,21 @@
 --!strict
+local Harness = require("./Harness")
+local World = require("./World")
+
+type Operations = { [string]: (...unknown) -> unknown }
+export type Modules = { [string]: unknown }
 export type Lib = {
 	version: string,
-	Api: { [string]: any },
-	Widgets: { [string]: any },
-	Combat: { [string]: any },
-	Events: { [string]: any },
-	Timing: { [string]: any },
-	Maybe: { [string]: any },
-	Result: { [string]: any },
-	Task: { [string]: any },
+	Api: Modules,
+	Widgets: Modules,
+	Combat: Operations,
+	Events: Operations,
+	Timing: Operations,
+	Maybe: Operations,
+	Result: Operations,
+	Task: Operations,
 }
 
-export type Spec = (lib: Lib, t: any, world: any) -> ()
+export type Spec = (lib: Lib, t: Harness.T, world: World.World) -> ()
 
 return nil

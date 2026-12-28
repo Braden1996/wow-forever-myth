@@ -165,8 +165,8 @@ function Wrappers.GetOriginalCraftRecipeIDInto(
 ): GetOriginalCraftRecipeIDResults
 	local r1, r2 = C_TradeSkillUI.GetOriginalCraftRecipeID(itemGUID)
 	local fields = Reuse.fields(reuse)
-	fields.recipeID = Reuse.maybe(fields.recipeID, r1)
-	fields.skillLineAbilityID = Reuse.maybe(fields.skillLineAbilityID, r2)
+	fields.recipeID = Reuse.maybe(reuse.recipeID, r1)
+	fields.skillLineAbilityID = Reuse.maybe(reuse.skillLineAbilityID, r2)
 	return reuse
 end
 

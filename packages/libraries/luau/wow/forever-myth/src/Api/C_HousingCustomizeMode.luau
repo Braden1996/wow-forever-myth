@@ -48,7 +48,7 @@ end
 function Wrappers.GetSelectedDecorPetInfoInto(reuse: GetSelectedDecorPetInfoResults): GetSelectedDecorPetInfoResults
 	local r1, r2 = C_HousingCustomizeMode.GetSelectedDecorPetInfo()
 	local fields = Reuse.fields(reuse)
-	fields.petID = Reuse.maybe(fields.petID, r1)
+	fields.petID = Reuse.maybe(reuse.petID, r1)
 	fields.petBehavior = r2
 	return reuse
 end

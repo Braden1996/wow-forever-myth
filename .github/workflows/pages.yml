@@ -14,6 +14,7 @@ concurrency:
 
 jobs:
   build:
+    name: build
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
@@ -21,26 +22,33 @@ jobs:
         with:
           fetch-depth: 0
           persist-credentials: false
-      - uses: Braden1996/sergeant-releases/actions/setup@v0.29.1 # zizmor: ignore[unpinned-uses] -- Sergeant 0.29.1 release action
+      - uses: Braden1996/sergeant-releases/actions/setup@539953271a8cb28e50e8303c4bb644a1407f8d19 # v0.34.1
         with:
           seal-sysctl: "true"
-      - uses: Braden1996/sergeant-releases/actions/setup-luau@v0.29.1 # zizmor: ignore[unpinned-uses] -- Sergeant 0.29.1 release action
+      - uses: Braden1996/sergeant-releases/actions/setup-luau@539953271a8cb28e50e8303c4bb644a1407f8d19 # v0.34.1
         with:
-          woof-version: v0.3.6
+          woof-version: v0.3.7
           luau-ast: "true"
-      - uses: ./.github/actions/setup-workspace
+      - uses: jdx/mise-action@d5574b52816a478f9d4e6529a3f6ff17a8a36785 # v5.2.8
+        with:
+          cache: false
+          install_args: bun node github:seaofvoices/darklua aqua:rhysd/actionlint aqua:zizmorcore/zizmor aqua:lycheeverse/lychee aqua:gitleaks/gitleaks
+      - name: Install Lune type definitions
+        shell: bash
+        run: lune setup
       - run: sgt --no-daemon install --frozen
-      - uses: Braden1996/sergeant-releases/actions/deploy-astro-pages@v0.29.1 # zizmor: ignore[unpinned-uses] -- Sergeant 0.29.1 release action
+      - uses: Braden1996/sergeant-releases/actions/deploy-astro-pages@539953271a8cb28e50e8303c4bb644a1407f8d19 # v0.34.1
         with:
           unit: "@wow-forever-myth/docs"
 
   deploy:
+    name: deploy
     needs: build
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     permissions:
-      pages: write
-      id-token: write
+      pages: write # Publish the built documentation to GitHub Pages.
+      id-token: write # Authenticate the Pages deployment with OIDC.
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}

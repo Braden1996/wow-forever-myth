@@ -16,38 +16,42 @@ export type Reader<E, T> = readerOf<EventHandler<E>, T>
 
 local Events = {}
 
-local function uncheckedRead(read: unknown): (...any) -> any
-	return read :: any
+local function uncheckedRead(read: unknown): (...unknown) -> unknown
+	return read :: (...unknown) -> unknown
 end
 
-local function uncheckedDeferred(deferred: unknown): Task.Deferred<any, never>
-	return deferred :: any
+local function uncheckedDeferred(deferred: unknown): Task.Deferred<unknown, never>
+	return deferred :: Task.Deferred<unknown, never>
 end
 
-local function uncheckedBurstTask<T>(task: Task<{ any }, never>): Task<{ T }, never>
-	return task :: any
+local function uncheckedBurstDeferred(deferred: unknown): Task.Deferred<{ unknown }, never>
+	return deferred :: Task.Deferred<{ unknown }, never>
 end
 
-local function uncheckedTask<T>(task: Task<any, never>): Task<T, never>
-	return task :: any
+local function uncheckedBurstTask<T>(task: Task<{ unknown }, never>): Task<{ T }, never>
+	return task :: Task<{ T }, never>
 end
 
-local function nextAny(event: FrameEvent, read: (...any) -> any): Task<any, never>
+local function uncheckedTask<T>(task: Task<unknown, never>): Task<T, never>
+	return task :: Task<T, never>
+end
+
+local function nextAny(event: FrameEvent, read: (...unknown) -> unknown): Task<unknown, never>
 	local deferred = uncheckedDeferred(Task.withResolvers())
 	local unsubscribe: Listener.Unsubscribe
-	unsubscribe = Listener.subscribe(event, function(...: any)
+	unsubscribe = Listener.subscribe(event, function(...: unknown)
 		unsubscribe()
 		deferred.resolve(read(...))
 	end)
 	return deferred.task
 end
 
-local function nextBurstAny(event: FrameEvent, seconds: number, read: (...any) -> any): Task<{ any }, never>
-	local deferred = uncheckedDeferred(Task.withResolvers())
-	local burst: { any } = {}
+local function nextBurstAny(event: FrameEvent, seconds: number, read: (...unknown) -> unknown): Task<{ unknown }, never>
+	local deferred = uncheckedBurstDeferred(Task.withResolvers())
+	local burst: { unknown } = {}
 	local count = 0
 	local unsubscribe: Listener.Unsubscribe
-	unsubscribe = Listener.subscribe(event, function(...: any)
+	unsubscribe = Listener.subscribe(event, function(...: unknown)
 		if count == 0 then
 			C_Timer.After(seconds, function()
 				unsubscribe()

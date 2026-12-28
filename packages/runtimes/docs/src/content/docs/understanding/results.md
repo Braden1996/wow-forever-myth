@@ -38,4 +38,4 @@ Some functions return `false` without a reason. Their override names a fallback,
 The documentation does not say which boolean-first results mean success: `C_Item.IsUsableItem` returns two booleans
 that are both facts, not a success and a reason. So the list is reviewed by hand. It is in
 [overrides/Results.luau](https://github.com/Braden1996/wow-forever-myth/blob/main/packages/libraries/luau/pure/generator/src/overrides/Results.luau), and
-[Overrides](../../project/overrides/) explains how entries are added.
+[Overrides](https://braden1996.github.io/wow-forever-myth/project/overrides/) explains how entries are added.

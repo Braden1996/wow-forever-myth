@@ -266,8 +266,8 @@ end
 
 function Wrappers.GetPetAbilityList(
 	speciesID: number,
-	idTable: { [any]: any }?,
-	levelTable: { [any]: any }?
+	idTable: { [unknown]: unknown }?,
+	levelTable: { [unknown]: unknown }?
 ): GetPetAbilityListResults
 	local r1, r2 = C_PetJournal.GetPetAbilityList(speciesID, idTable, levelTable)
 	return {
@@ -279,8 +279,8 @@ end
 function Wrappers.GetPetAbilityListInto(
 	reuse: GetPetAbilityListResults,
 	speciesID: number,
-	idTable: { [any]: any }?,
-	levelTable: { [any]: any }?
+	idTable: { [unknown]: unknown }?,
+	levelTable: { [unknown]: unknown }?
 ): GetPetAbilityListResults
 	local r1, r2 = C_PetJournal.GetPetAbilityList(speciesID, idTable, levelTable)
 	local fields = Reuse.fields(reuse)
@@ -539,7 +539,7 @@ function Wrappers.GetPetLoadOutInfoInto(reuse: GetPetLoadOutInfoResults, slot: n
 		return Maybe.nothing()
 	end
 	local fields = Reuse.fields(reuse)
-	fields.petID = Reuse.maybe(fields.petID, r1)
+	fields.petID = Reuse.maybe(reuse.petID, r1)
 	fields.ability1ID = r2
 	fields.ability2ID = r3
 	fields.ability3ID = r4

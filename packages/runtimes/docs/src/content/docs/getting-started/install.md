@@ -42,7 +42,7 @@ downloads `wow-forever-myth` together with its pinned `luau-true-myth` and `wow-
 
 ```toml
 [dependencies]
-forevermyth = { github = "Braden1996/wow-forever-myth", tag = "v0.6.1", asset = "wow-forever-myth-0.6.1.zip" }
+forevermyth = { github = "Braden1996/wow-forever-myth", tag = "v0.6.2", asset = "wow-forever-myth-0.6.2.zip" }
 ```
 
 Then require only what you use (`local C_Item = require("@forevermyth/Api/C_Item")`) or everything at once through
@@ -81,4 +81,4 @@ Then require only what you use (`local C_Item = require("@forevermyth/Api/C_Item
    or everything at once through `src/ForeverMyth`.
 
 The library is type-checked against the [WoW: Forever definitions](https://braden1996.github.io/wow-forever-luau-types/)
-release that `woof.toml` pins. Use the same release in your editor; [Editor setup](../editor-setup/) shows how.
+release that `woof.toml` pins. Use the same release in your editor; [Editor setup](https://braden1996.github.io/wow-forever-myth/getting-started/editor-setup/) shows how.

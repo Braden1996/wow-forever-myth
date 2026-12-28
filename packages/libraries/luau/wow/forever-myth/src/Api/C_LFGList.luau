@@ -196,7 +196,7 @@ function Wrappers.GetApplicantMemberInfoInto(
 	fields.healer = r8
 	fields.damage = r9
 	fields.assignedRole = r10
-	fields.relationship = Reuse.maybe(fields.relationship, r11)
+	fields.relationship = Reuse.maybe(reuse.relationship, r11)
 	fields.dungeonScore = r12
 	fields.pvpItemLevel = r13
 	fields.factionGroup = r14

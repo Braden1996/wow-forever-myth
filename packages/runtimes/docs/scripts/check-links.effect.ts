@@ -9,6 +9,7 @@ import { argv } from "node:process";
 
 const DIST = argv[2] ?? "dist";
 const BASE = "/wow-forever-myth/";
+const ORIGIN = "https://braden1996.github.io";
 
 function htmlFiles(dir: string): string[] {
   return readdirSync(dir).flatMap((entry) => {
@@ -51,8 +52,10 @@ function problemWith(href: string): string | undefined {
 const broken = new Map<string, string[]>();
 const files = htmlFiles(DIST);
 for (const file of files) {
-  for (const match of readFileSync(file, "utf8").matchAll(/href="([^"]+)"/g)) {
-    const href = (match[1] ?? "").replaceAll("&amp;", "&");
+  // Absolute links in prose point at Pages. Metadata such as the 404 canonical URL is not a navigation target.
+  for (const match of readFileSync(file, "utf8").matchAll(/<[^>]*?\bhref="([^"]+)"/gu)) {
+    const raw = (match[1] ?? "").replaceAll("&amp;", "&");
+    const href = match[0].startsWith("<a ") && raw.startsWith(ORIGIN + BASE) ? raw.slice(ORIGIN.length) : raw;
     if (!href.startsWith(BASE)) {
       continue;
     }

@@ -202,8 +202,8 @@ function Wrappers.GetLootMethodInto(reuse: GetLootMethodResults): GetLootMethodR
 	local r1, r2, r3 = C_PartyInfo.GetLootMethod()
 	local fields = Reuse.fields(reuse)
 	fields.method = r1
-	fields.masterLootPartyID = Reuse.maybe(fields.masterLootPartyID, r2)
-	fields.masterLooterRaidID = Reuse.maybe(fields.masterLooterRaidID, r3)
+	fields.masterLootPartyID = Reuse.maybe(reuse.masterLootPartyID, r2)
+	fields.masterLooterRaidID = Reuse.maybe(reuse.masterLooterRaidID, r3)
 	return reuse
 end
 

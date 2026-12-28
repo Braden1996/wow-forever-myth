@@ -62,7 +62,8 @@ async function createDocsChecker(): Promise<Checker> {
 
 let shared: Promise<Checker> | undefined;
 
-export function docsChecker(): Promise<Checker> {
+export async function docsChecker(): Promise<Checker> {
   shared ??= createDocsChecker();
-  return shared;
+  const checker = await shared;
+  return checker;
 }

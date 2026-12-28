@@ -281,7 +281,7 @@ function Wrappers.GetLastTicketResponseInto(
 	end
 	local fields = Reuse.fields(reuse)
 	fields.error = r1
-	fields.info = Reuse.maybe(fields.info, r2)
+	fields.info = Reuse.maybe(reuse.info, r2)
 	fields.showError = r3
 	return Reuse.just(reuse)
 end

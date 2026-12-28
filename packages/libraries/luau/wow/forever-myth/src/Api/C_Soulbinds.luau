@@ -31,7 +31,7 @@ function Wrappers.CanActivateSoulbindInto(
 	local r1, r2 = C_Soulbinds.CanActivateSoulbind(soulbindID)
 	local fields = Reuse.fields(reuse)
 	fields.result = r1
-	fields.errorDescription = Reuse.maybe(fields.errorDescription, r2)
+	fields.errorDescription = Reuse.maybe(reuse.errorDescription, r2)
 	return reuse
 end
 
@@ -50,7 +50,7 @@ function Wrappers.CanResetConduitsInSoulbindInto(
 	local r1, r2 = C_Soulbinds.CanResetConduitsInSoulbind(soulbindID)
 	local fields = Reuse.fields(reuse)
 	fields.result = r1
-	fields.errorDescription = Reuse.maybe(fields.errorDescription, r2)
+	fields.errorDescription = Reuse.maybe(reuse.errorDescription, r2)
 	return reuse
 end
 

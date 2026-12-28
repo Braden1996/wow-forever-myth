@@ -432,7 +432,7 @@ function Wrappers.GetSpellBookItemTypeInto(
 	local fields = Reuse.fields(reuse)
 	fields.itemType = r1
 	fields.actionID = r2
-	fields.spellID = Reuse.maybe(fields.spellID, r3)
+	fields.spellID = Reuse.maybe(reuse.spellID, r3)
 	return Reuse.just(reuse)
 end
 

@@ -41,9 +41,9 @@ function Wrappers.GetQuestInfoByQuestIDInto(
 	end
 	local fields = Reuse.fields(reuse)
 	fields.questTitle = r1
-	fields.factionID = Reuse.maybe(fields.factionID, r2)
-	fields.capped = Reuse.maybe(fields.capped, r3)
-	fields.displayAsObjective = Reuse.maybe(fields.displayAsObjective, r4)
+	fields.factionID = Reuse.maybe(reuse.factionID, r2)
+	fields.capped = Reuse.maybe(reuse.capped, r3)
+	fields.displayAsObjective = Reuse.maybe(reuse.displayAsObjective, r4)
 	return Reuse.just(reuse)
 end
 
