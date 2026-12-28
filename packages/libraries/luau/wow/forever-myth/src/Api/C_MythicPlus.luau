@@ -211,8 +211,8 @@ function Wrappers.GetSeasonBestForMapInto(
 ): GetSeasonBestForMapResults
 	local r1, r2 = C_MythicPlus.GetSeasonBestForMap(mapChallengeModeID)
 	local fields = Reuse.fields(reuse)
-	fields.intimeInfo = Reuse.maybe(fields.intimeInfo, r1)
-	fields.overtimeInfo = Reuse.maybe(fields.overtimeInfo, r2)
+	fields.intimeInfo = Reuse.maybe(reuse.intimeInfo, r1)
+	fields.overtimeInfo = Reuse.maybe(reuse.overtimeInfo, r2)
 	return reuse
 end
 

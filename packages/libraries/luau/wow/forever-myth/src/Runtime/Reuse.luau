@@ -6,10 +6,6 @@ type Cell = { kind: "Just", value: unknown }
 
 local Reuse = {}
 
-local function uncheckedWeakKeys<V>(): { [unknown]: V }
-	return setmetatable({}, { __mode = "k" }) :: { [unknown]: V }
-end
-
 local function uncheckedAsMaybe<T>(cell: unknown): Maybe<T>
 	return cell :: Maybe<T>
 end
@@ -22,8 +18,8 @@ local function uncheckedFields(record: unknown): { [string]: unknown }
 	return record :: { [string]: unknown }
 end
 
-local ownedCells = uncheckedWeakKeys<<boolean>>()
-local cellOfRecord = uncheckedWeakKeys<<Cell>>()
+local ownedCells: { [unknown]: boolean } = setmetatable({}, { __mode = "k" })
+local cellOfRecord: { [unknown]: Cell } = setmetatable({}, { __mode = "k" })
 
 local function newCell(value: unknown): Cell
 	local cell: Cell = { kind = "Just", value = value }
@@ -39,7 +35,7 @@ function Reuse.maybe<T>(previous: Maybe<T>, value: T?): Maybe<T>
 		uncheckedAsCell(previous).value = value
 		return previous
 	end
-	return uncheckedAsMaybe<<T>>(newCell(value))
+	return uncheckedAsMaybe(newCell(value))
 end
 
 function Reuse.just<T>(record: T): Maybe<T>
@@ -47,12 +43,12 @@ function Reuse.just<T>(record: T): Maybe<T>
 	if cell == nil then
 		local created = newCell(record)
 		cellOfRecord[record] = created
-		return uncheckedAsMaybe<<T>>(created)
+		return uncheckedAsMaybe(created)
 	end
-	return uncheckedAsMaybe<<T>>(cell)
+	return uncheckedAsMaybe(cell)
 end
 
-function Reuse.fields(record: unknown): { [string]: any }
+function Reuse.fields(record: unknown): { [string]: unknown }
 	return uncheckedFields(record)
 end
 

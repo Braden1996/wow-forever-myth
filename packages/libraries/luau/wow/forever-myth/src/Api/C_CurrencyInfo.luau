@@ -31,7 +31,7 @@ function Wrappers.CanTransferCurrencyInto(
 	local r1, r2 = C_CurrencyInfo.CanTransferCurrency(currencyID)
 	local fields = Reuse.fields(reuse)
 	fields.canTransferCurrency = r1
-	fields.failureReason = Reuse.maybe(fields.failureReason, r2)
+	fields.failureReason = Reuse.maybe(reuse.failureReason, r2)
 	return reuse
 end
 
@@ -49,8 +49,8 @@ function Wrappers.DoesWarModeBonusApplyInto(
 ): DoesWarModeBonusApplyResults
 	local r1, r2 = C_CurrencyInfo.DoesWarModeBonusApply(currencyID)
 	local fields = Reuse.fields(reuse)
-	fields.warModeApplies = Reuse.maybe(fields.warModeApplies, r1)
-	fields.limitOncePerTooltip = Reuse.maybe(fields.limitOncePerTooltip, r2)
+	fields.warModeApplies = Reuse.maybe(reuse.warModeApplies, r1)
+	fields.limitOncePerTooltip = Reuse.maybe(reuse.limitOncePerTooltip, r2)
 	return reuse
 end
 

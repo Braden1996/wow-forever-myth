@@ -8,5 +8,13 @@
     "CHANGELOG.md",
     "luau_packages/**",
   ],
+  "test": {
+    "reads": [
+      "//luau_packages/wow-types/api-shapes.json",
+      "//packages/libraries/luau/wow/forever-myth/src/Api/*.luau",
+      "//packages/libraries/luau/wow/forever-myth/src/Widgets/*.luau",
+      "//packages/libraries/luau/pure/generator/src/overrides/*.luau",
+    ],
+  },
   "tools": ["luau-ast"],
 }

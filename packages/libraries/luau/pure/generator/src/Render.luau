@@ -24,6 +24,13 @@ local function check(api: Api)
 	end
 end
 
+-- Untyped tables and callbacks in the source API must not propagate unchecked
+-- values into callers. Keep the surrounding unions and optionality intact.
+local function strictType(annotation: string): string
+	local tables = string.gsub(annotation, "{ %[any%]: any }", "{ [unknown]: unknown }")
+	return (string.gsub(tables, "%.%.%.any%f[^%w_]", "...unknown"))
+end
+
 local function declaredParameters(api: Api, skip: string?): string
 	local parts: { string } = {}
 	if api.method then
@@ -31,7 +38,7 @@ local function declaredParameters(api: Api, skip: string?): string
 	end
 	for _, p in ipairs(api.parameters) do
 		if p.name ~= skip then
-			table.insert(parts, if p.variadic then "...: " .. p.type else p.name .. ": " .. p.type)
+			table.insert(parts, (if p.variadic then "..." else p.name) .. ": " .. strictType(p.type))
 		end
 	end
 	return table.concat(parts, ", ")
@@ -76,7 +83,8 @@ local function locals(count: number): string
 end
 
 local function fieldType(field: Field): string
-	return if field.nilable then "Maybe<" .. field.type .. ">" else field.type
+	local annotation = strictType(field.type)
+	return if field.nilable then "Maybe<" .. annotation .. ">" else annotation
 end
 
 local function recordType(name: string, fields: { Field }, indices: { number }): { string }
@@ -126,7 +134,7 @@ local function appendAll(target: { string }, lines: { string })
 end
 
 local function maybeWrapper(api: Api): { string }
-	local valueType = results(api)[1].type
+	local valueType = strictType(results(api)[1].type)
 	local parameters = declaredParameters(api)
 	return {
 		"function Wrappers." .. api.name .. "(" .. parameters .. "): Maybe<" .. valueType .. ">",
@@ -177,10 +185,7 @@ local function recordWrapper(api: Api): ({ string }, { string })
 	table.insert(lines, "\tlocal fields = Reuse.fields(reuse)")
 	for i, field in ipairs(fields) do
 		if field.nilable then
-			table.insert(
-				lines,
-				"\tfields." .. field.name .. " = Reuse.maybe(fields." .. field.name .. ", r" .. i .. ")"
-			)
+			table.insert(lines, "\tfields." .. field.name .. " = Reuse.maybe(reuse." .. field.name .. ", r" .. i .. ")")
 		else
 			table.insert(lines, "\tfields." .. field.name .. " = r" .. i)
 		end
@@ -223,7 +228,7 @@ local function resultWrapper(api: Api, override: { error: string, fallback: stri
 			.. "): Result<"
 			.. okType
 			.. ", "
-			.. fields[errorIndex].type
+			.. strictType(fields[errorIndex].type)
 			.. ">",
 		"\tlocal " .. locals(#fields) .. " = " .. call(api),
 		"\tif r1 then",
@@ -234,7 +239,7 @@ local function resultWrapper(api: Api, override: { error: string, fallback: stri
 end
 
 local function loadedType(api: Api): string
-	return if api.shape.kind == "maybe" then results(api)[1].type else api.name .. "Results"
+	return if api.shape.kind == "maybe" then strictType(results(api)[1].type) else api.name .. "Results"
 end
 
 local function loadWrapper(api: Api, override: { event: string, request: string, key: string? }): { string }

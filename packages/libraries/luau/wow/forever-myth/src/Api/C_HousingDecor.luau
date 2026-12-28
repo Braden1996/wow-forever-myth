@@ -29,8 +29,8 @@ function Wrappers.GetAllMaxPlacementBudgetsInto(
 ): GetAllMaxPlacementBudgetsResults
 	local r1, r2 = C_HousingDecor.GetAllMaxPlacementBudgets()
 	local fields = Reuse.fields(reuse)
-	fields.interiorMaxBudgets = Reuse.maybe(fields.interiorMaxBudgets, r1)
-	fields.exteriorMaxBudgets = Reuse.maybe(fields.exteriorMaxBudgets, r2)
+	fields.interiorMaxBudgets = Reuse.maybe(reuse.interiorMaxBudgets, r1)
+	fields.exteriorMaxBudgets = Reuse.maybe(reuse.exteriorMaxBudgets, r2)
 	return reuse
 end
 
@@ -57,8 +57,8 @@ function Wrappers.GetAllSpentPlacementBudgetsInto(
 ): GetAllSpentPlacementBudgetsResults
 	local r1, r2 = C_HousingDecor.GetAllSpentPlacementBudgets()
 	local fields = Reuse.fields(reuse)
-	fields.interiorSpentBudgets = Reuse.maybe(fields.interiorSpentBudgets, r1)
-	fields.exteriorSpentBudgets = Reuse.maybe(fields.exteriorSpentBudgets, r2)
+	fields.interiorSpentBudgets = Reuse.maybe(reuse.interiorSpentBudgets, r1)
+	fields.exteriorSpentBudgets = Reuse.maybe(reuse.exteriorSpentBudgets, r2)
 	return reuse
 end
 

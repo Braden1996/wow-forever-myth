@@ -1,5 +1,5 @@
 --!strict
-export type Handler = (...any) -> ()
+export type Handler = (...unknown) -> ()
 export type Unsubscribe = () -> ()
 
 type Subscription = { handler: Handler, active: boolean }

@@ -117,7 +117,7 @@ end
 function Wrappers.GetFontInto(reuse: GetFontResults, object: FontString): GetFontResults
 	local r1, r2, r3 = object:GetFont()
 	local fields = Reuse.fields(reuse)
-	fields.fontFile = Reuse.maybe(fields.fontFile, r1)
+	fields.fontFile = Reuse.maybe(reuse.fontFile, r1)
 	fields.fontHeight = r2
 	fields.flags = r3
 	return reuse

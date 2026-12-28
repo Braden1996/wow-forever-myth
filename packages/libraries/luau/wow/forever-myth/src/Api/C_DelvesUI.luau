@@ -74,7 +74,7 @@ function Wrappers.IsDelveEntranceTierEnabledInto(
 	local r1, r2 = C_DelvesUI.IsDelveEntranceTierEnabled(tier)
 	local fields = Reuse.fields(reuse)
 	fields.isEnabled = r1
-	fields.failureReason = Reuse.maybe(fields.failureReason, r2)
+	fields.failureReason = Reuse.maybe(reuse.failureReason, r2)
 	return reuse
 end
 

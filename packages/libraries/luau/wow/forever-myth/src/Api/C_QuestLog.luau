@@ -347,7 +347,7 @@ function Wrappers.GetQuestLogPortraitGiverInto(
 	fields.portraitGiverText = r2
 	fields.portraitGiverName = r3
 	fields.portraitGiverMount = r4
-	fields.portraitGiverModelSceneID = Reuse.maybe(fields.portraitGiverModelSceneID, r5)
+	fields.portraitGiverModelSceneID = Reuse.maybe(reuse.portraitGiverModelSceneID, r5)
 	return Reuse.just(reuse)
 end
 

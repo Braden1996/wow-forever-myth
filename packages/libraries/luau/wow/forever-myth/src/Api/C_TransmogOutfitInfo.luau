@@ -131,7 +131,7 @@ function Wrappers.GetOptionsForSlotInto(
 	end
 	local fields = Reuse.fields(reuse)
 	fields.options = r1
-	fields.artifactOptions = Reuse.maybe(fields.artifactOptions, r2)
+	fields.artifactOptions = Reuse.maybe(reuse.artifactOptions, r2)
 	return Reuse.just(reuse)
 end
 

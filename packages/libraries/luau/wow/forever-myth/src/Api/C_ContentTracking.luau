@@ -52,7 +52,7 @@ function Wrappers.GetBestMapForTrackableInto(
 	local r1, r2 = C_ContentTracking.GetBestMapForTrackable(trackableType, trackableID, ignoreWaypoint)
 	local fields = Reuse.fields(reuse)
 	fields.result = r1
-	fields.mapID = Reuse.maybe(fields.mapID, r2)
+	fields.mapID = Reuse.maybe(reuse.mapID, r2)
 	return reuse
 end
 
@@ -117,7 +117,7 @@ function Wrappers.GetNextWaypointForTrackableInto(
 	local r1, r2 = C_ContentTracking.GetNextWaypointForTrackable(trackableType, trackableID, uiMapID)
 	local fields = Reuse.fields(reuse)
 	fields.result = r1
-	fields.mapInfo = Reuse.maybe(fields.mapInfo, r2)
+	fields.mapInfo = Reuse.maybe(reuse.mapInfo, r2)
 	return reuse
 end
 

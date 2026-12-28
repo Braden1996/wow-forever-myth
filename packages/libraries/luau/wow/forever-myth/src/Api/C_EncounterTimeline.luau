@@ -96,7 +96,7 @@ function Wrappers.GetEventTrackInto(
 	end
 	local fields = Reuse.fields(reuse)
 	fields.track = r1
-	fields.trackSortIndex = Reuse.maybe(fields.trackSortIndex, r2)
+	fields.trackSortIndex = Reuse.maybe(reuse.trackSortIndex, r2)
 	return Reuse.just(reuse)
 end
 

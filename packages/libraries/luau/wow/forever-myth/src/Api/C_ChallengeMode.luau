@@ -157,7 +157,7 @@ function Wrappers.GetMapUIInfoInto(reuse: GetMapUIInfoResults, mapChallengeModeI
 	fields.name = r1
 	fields.id = r2
 	fields.timeLimit = r3
-	fields.texture = Reuse.maybe(fields.texture, r4)
+	fields.texture = Reuse.maybe(reuse.texture, r4)
 	fields.backgroundTexture = r5
 	fields.mapID = r6
 	return Reuse.just(reuse)

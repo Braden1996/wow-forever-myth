@@ -1979,7 +1979,7 @@ end
 function Wrappers.BNGetInfoInto(reuse: BNGetInfoResults): BNGetInfoResults
 	local r1, r2, r3, r4, r5, r6, r7 = BNGetInfo()
 	local fields = Reuse.fields(reuse)
-	fields.presenceID = Reuse.maybe(fields.presenceID, r1)
+	fields.presenceID = Reuse.maybe(reuse.presenceID, r1)
 	fields.battleTag = r2
 	fields.toonID = r3
 	fields.currentBroadcast = r4
@@ -2395,9 +2395,9 @@ function Wrappers.EJ_GetSectionPathInto(reuse: EJ_GetSectionPathResults, section
 	local r1, r2, r3, r4 = EJ_GetSectionPath(sectionID)
 	local fields = Reuse.fields(reuse)
 	fields.sectionID = r1
-	fields.parent1SectionID = Reuse.maybe(fields.parent1SectionID, r2)
-	fields.parent2SectionID = Reuse.maybe(fields.parent2SectionID, r3)
-	fields.rootSectionID = Reuse.maybe(fields.rootSectionID, r4)
+	fields.parent1SectionID = Reuse.maybe(reuse.parent1SectionID, r2)
+	fields.parent2SectionID = Reuse.maybe(reuse.parent2SectionID, r3)
+	fields.rootSectionID = Reuse.maybe(reuse.rootSectionID, r4)
 	return reuse
 end
 
@@ -2435,9 +2435,9 @@ function Wrappers.EJ_HandleLinkPathInto(
 	local r1, r2, r3, r4 = EJ_HandleLinkPath(journalType, id)
 	local fields = Reuse.fields(reuse)
 	fields.instanceID = r1
-	fields.encounterID = Reuse.maybe(fields.encounterID, r2)
-	fields.sectionID = Reuse.maybe(fields.sectionID, r3)
-	fields.tierIndex = Reuse.maybe(fields.tierIndex, r4)
+	fields.encounterID = Reuse.maybe(reuse.encounterID, r2)
+	fields.sectionID = Reuse.maybe(reuse.sectionID, r3)
+	fields.tierIndex = Reuse.maybe(reuse.tierIndex, r4)
 	return reuse
 end
 
@@ -2449,7 +2449,7 @@ function Wrappers.EnumerateFramesInto(reuse: Maybe<Frame>, currentFrame: Frame?)
 	return Reuse.maybe(reuse, EnumerateFrames(currentFrame))
 end
 
-function Wrappers.FindInTableIf(tbl: { [any]: any }, pred: (...any) -> ...any): FindInTableIfResults
+function Wrappers.FindInTableIf(tbl: { [unknown]: unknown }, pred: (...unknown) -> ...unknown): FindInTableIfResults
 	local r1, r2 = FindInTableIf(tbl, pred)
 	return {
 		key = r1,
@@ -2459,8 +2459,8 @@ end
 
 function Wrappers.FindInTableIfInto(
 	reuse: FindInTableIfResults,
-	tbl: { [any]: any },
-	pred: (...any) -> ...any
+	tbl: { [unknown]: unknown },
+	pred: (...unknown) -> ...unknown
 ): FindInTableIfResults
 	local r1, r2 = FindInTableIf(tbl, pred)
 	local fields = Reuse.fields(reuse)
@@ -2891,16 +2891,16 @@ function Wrappers.GetBattlefieldStatusInto(
 	local r1, r2, r3, r4, r5, r6, r7, r8, r9, r10, r11, r12 = GetBattlefieldStatus(index)
 	local fields = Reuse.fields(reuse)
 	fields.status = r1
-	fields.mapName = Reuse.maybe(fields.mapName, r2)
+	fields.mapName = Reuse.maybe(reuse.mapName, r2)
 	fields.teamSize = r3
 	fields.registeredMatch = r4
 	fields.suspendedQueue = r5
-	fields.queueType = Reuse.maybe(fields.queueType, r6)
-	fields.gameType = Reuse.maybe(fields.gameType, r7)
-	fields.role = Reuse.maybe(fields.role, r8)
-	fields.asGroup = Reuse.maybe(fields.asGroup, r9)
-	fields.shortDescription = Reuse.maybe(fields.shortDescription, r10)
-	fields.longDescription = Reuse.maybe(fields.longDescription, r11)
+	fields.queueType = Reuse.maybe(reuse.queueType, r6)
+	fields.gameType = Reuse.maybe(reuse.gameType, r7)
+	fields.role = Reuse.maybe(reuse.role, r8)
+	fields.asGroup = Reuse.maybe(reuse.asGroup, r9)
+	fields.shortDescription = Reuse.maybe(reuse.shortDescription, r10)
+	fields.longDescription = Reuse.maybe(reuse.longDescription, r11)
 	fields.isSoloQueue = r12
 	return reuse
 end
@@ -3003,13 +3003,13 @@ end
 function Wrappers.GetBuybackItemInfoInto(reuse: GetBuybackItemInfoResults, slotIndex: number): GetBuybackItemInfoResults
 	local r1, r2, r3, r4, r5, r6, r7 = GetBuybackItemInfo(slotIndex)
 	local fields = Reuse.fields(reuse)
-	fields.name = Reuse.maybe(fields.name, r1)
-	fields.icon = Reuse.maybe(fields.icon, r2)
+	fields.name = Reuse.maybe(reuse.name, r1)
+	fields.icon = Reuse.maybe(reuse.icon, r2)
 	fields.price = r3
 	fields.quantity = r4
 	fields.numAvailable = r5
 	fields.isUsable = r6
-	fields.isBound = Reuse.maybe(fields.isBound, r7)
+	fields.isBound = Reuse.maybe(reuse.isBound, r7)
 	return reuse
 end
 
@@ -3128,10 +3128,10 @@ function Wrappers.GetChannelDisplayInfoInto(
 	local fields = Reuse.fields(reuse)
 	fields.name = r1
 	fields.header = r2
-	fields.collapsed = Reuse.maybe(fields.collapsed, r3)
-	fields.channelNumber = Reuse.maybe(fields.channelNumber, r4)
-	fields.count = Reuse.maybe(fields.count, r5)
-	fields.active = Reuse.maybe(fields.active, r6)
+	fields.collapsed = Reuse.maybe(reuse.collapsed, r3)
+	fields.channelNumber = Reuse.maybe(reuse.channelNumber, r4)
+	fields.count = Reuse.maybe(reuse.count, r5)
+	fields.active = Reuse.maybe(reuse.active, r6)
 	fields.category = r7
 	fields.channelType = r8
 	return reuse
@@ -3227,11 +3227,11 @@ function Wrappers.GetClassInfoInto(reuse: GetClassInfoResults, classID: number):
 	return reuse
 end
 
-function Wrappers.GetClickFrame(name: string): Maybe<{ [any]: any }>
+function Wrappers.GetClickFrame(name: string): Maybe<{ [unknown]: unknown }>
 	return Maybe.of(GetClickFrame(name))
 end
 
-function Wrappers.GetClickFrameInto(reuse: Maybe<{ [any]: any }>, name: string): Maybe<{ [any]: any }>
+function Wrappers.GetClickFrameInto(reuse: Maybe<{ [unknown]: unknown }>, name: string): Maybe<{ [unknown]: unknown }>
 	return Reuse.maybe(reuse, GetClickFrame(name))
 end
 
@@ -3389,10 +3389,10 @@ function Wrappers.GetDifficultyInfoInto(reuse: GetDifficultyInfoResults, difficu
 	fields.isChallengeMode = r4
 	fields.displayHeroic = r5
 	fields.displayMythic = r6
-	fields.toggleDifficultyID = Reuse.maybe(fields.toggleDifficultyID, r7)
+	fields.toggleDifficultyID = Reuse.maybe(reuse.toggleDifficultyID, r7)
 	fields.isLFR = r8
-	fields.minPlayers = Reuse.maybe(fields.minPlayers, r9)
-	fields.maxPlayers = Reuse.maybe(fields.maxPlayers, r10)
+	fields.minPlayers = Reuse.maybe(reuse.minPlayers, r9)
+	fields.maxPlayers = Reuse.maybe(reuse.maxPlayers, r10)
 	fields.isUserSelectable = r11
 	return reuse
 end
@@ -3482,7 +3482,7 @@ function Wrappers.GetExpansionTrialInfoInto(reuse: GetExpansionTrialInfoResults)
 	local r1, r2 = GetExpansionTrialInfo()
 	local fields = Reuse.fields(reuse)
 	fields.isExpansionTrialAccount = r1
-	fields.expansionTrialRemainingSeconds = Reuse.maybe(fields.expansionTrialRemainingSeconds, r2)
+	fields.expansionTrialRemainingSeconds = Reuse.maybe(reuse.expansionTrialRemainingSeconds, r2)
 	return reuse
 end
 
@@ -3524,7 +3524,7 @@ end
 
 function Wrappers.GetFinalAtlasFromTextureKitIfExists(
 	texture: string,
-	textureKit: string | { [any]: any }
+	textureKit: string | { [unknown]: unknown }
 ): Maybe<string>
 	return Maybe.of(GetFinalAtlasFromTextureKitIfExists(texture, textureKit))
 end
@@ -3532,7 +3532,7 @@ end
 function Wrappers.GetFinalAtlasFromTextureKitIfExistsInto(
 	reuse: Maybe<string>,
 	texture: string,
-	textureKit: string | { [any]: any }
+	textureKit: string | { [unknown]: unknown }
 ): Maybe<string>
 	return Reuse.maybe(reuse, GetFinalAtlasFromTextureKitIfExists(texture, textureKit))
 end
@@ -3649,8 +3649,8 @@ function Wrappers.GetGameMessageInfoInto(
 	end
 	local fields = Reuse.fields(reuse)
 	fields.errorName = r1
-	fields.soundKitID = Reuse.maybe(fields.soundKitID, r2)
-	fields.voiceID = Reuse.maybe(fields.voiceID, r3)
+	fields.soundKitID = Reuse.maybe(reuse.soundKitID, r2)
+	fields.voiceID = Reuse.maybe(reuse.voiceID, r3)
 	return Reuse.just(reuse)
 end
 
@@ -3838,7 +3838,7 @@ function Wrappers.GetGuildInfoInto(reuse: GetGuildInfoResults, unit: UnitToken):
 	fields.guildName = r1
 	fields.guildRankName = r2
 	fields.guildRankIndex = r3
-	fields.realm = Reuse.maybe(fields.realm, r4)
+	fields.realm = Reuse.maybe(reuse.realm, r4)
 	return reuse
 end
 
@@ -4112,9 +4112,9 @@ end
 function Wrappers.GetInboxInvoiceInfoInto(reuse: GetInboxInvoiceInfoResults, index: number): GetInboxInvoiceInfoResults
 	local r1, r2, r3, r4, r5, r6, r7, r8, r9, r10, r11, r12 = GetInboxInvoiceInfo(index)
 	local fields = Reuse.fields(reuse)
-	fields.invoiceType = Reuse.maybe(fields.invoiceType, r1)
-	fields.itemName = Reuse.maybe(fields.itemName, r2)
-	fields.playerName = Reuse.maybe(fields.playerName, r3)
+	fields.invoiceType = Reuse.maybe(reuse.invoiceType, r1)
+	fields.itemName = Reuse.maybe(reuse.itemName, r2)
+	fields.playerName = Reuse.maybe(reuse.playerName, r3)
 	fields.bid = r4
 	fields.buyout = r5
 	fields.deposit = r6
@@ -4266,10 +4266,10 @@ function Wrappers.GetInstanceInfoInto(reuse: GetInstanceInfoResults): GetInstanc
 	fields.difficultyName = r4
 	fields.maxPlayers = r5
 	fields.dynamicDifficulty = r6
-	fields.isDynamic = Reuse.maybe(fields.isDynamic, r7)
+	fields.isDynamic = Reuse.maybe(reuse.isDynamic, r7)
 	fields.instanceID = r8
 	fields.instanceGroupSize = r9
-	fields.lfgDungeonID = Reuse.maybe(fields.lfgDungeonID, r10)
+	fields.lfgDungeonID = Reuse.maybe(reuse.lfgDungeonID, r10)
 	fields.hasWorldTier = r11
 	return reuse
 end
@@ -4879,9 +4879,9 @@ end
 function Wrappers.GetLatestThreeSendersInto(reuse: GetLatestThreeSendersResults): GetLatestThreeSendersResults
 	local r1, r2, r3 = GetLatestThreeSenders()
 	local fields = Reuse.fields(reuse)
-	fields.sender1 = Reuse.maybe(fields.sender1, r1)
-	fields.sender2 = Reuse.maybe(fields.sender2, r2)
-	fields.sender3 = Reuse.maybe(fields.sender3, r3)
+	fields.sender1 = Reuse.maybe(reuse.sender1, r1)
+	fields.sender2 = Reuse.maybe(reuse.sender2, r2)
+	fields.sender3 = Reuse.maybe(reuse.sender3, r3)
 	return reuse
 end
 
@@ -5232,8 +5232,8 @@ function Wrappers.GetNextAchievementInto(
 ): GetNextAchievementResults
 	local r1, r2 = GetNextAchievement(achievementID)
 	local fields = Reuse.fields(reuse)
-	fields.nextID = Reuse.maybe(fields.nextID, r1)
-	fields.completed = Reuse.maybe(fields.completed, r2)
+	fields.nextID = Reuse.maybe(reuse.nextID, r1)
+	fields.completed = Reuse.maybe(reuse.completed, r2)
 	return reuse
 end
 
@@ -5571,7 +5571,7 @@ function Wrappers.GetPlayerInfoByGUIDInto(
 	fields.sex = r5
 	fields.name = r6
 	fields.realmName = r7
-	fields.level = Reuse.maybe(fields.level, r8)
+	fields.level = Reuse.maybe(reuse.level, r8)
 	return Reuse.just(reuse)
 end
 
@@ -5903,7 +5903,7 @@ function Wrappers.GetQuestLogSpecialItemInfoInto(
 ): GetQuestLogSpecialItemInfoResults
 	local r1, r2, r3, r4 = GetQuestLogSpecialItemInfo(questLogIndex)
 	local fields = Reuse.fields(reuse)
-	fields.link = Reuse.maybe(fields.link, r1)
+	fields.link = Reuse.maybe(reuse.link, r1)
 	fields.item = r2
 	fields.charges = r3
 	fields.showItemWhenComplete = r4
@@ -6036,7 +6036,7 @@ function Wrappers.GetRaidRosterInfoInto(reuse: GetRaidRosterInfoResults, raidInd
 	fields.level = r4
 	fields.class = r5
 	fields.fileName = r6
-	fields.zone = Reuse.maybe(fields.zone, r7)
+	fields.zone = Reuse.maybe(reuse.zone, r7)
 	fields.online = r8
 	fields.isDead = r9
 	fields.role = r10
@@ -6081,7 +6081,7 @@ function Wrappers.GetRepairAllCostInto(reuse: GetRepairAllCostResults): GetRepai
 	local r1, r2 = GetRepairAllCost()
 	local fields = Reuse.fields(reuse)
 	fields.repairAllCost = r1
-	fields.canRepair = Reuse.maybe(fields.canRepair, r2)
+	fields.canRepair = Reuse.maybe(reuse.canRepair, r2)
 	return reuse
 end
 
@@ -6448,8 +6448,8 @@ function Wrappers.GetSpecializationInfoForClassIDInto(
 	fields.role = r5
 	fields.recommended = r6
 	fields.allowedForBoost = r7
-	fields.masterySpell1 = Reuse.maybe(fields.masterySpell1, r8)
-	fields.masterySpell2 = Reuse.maybe(fields.masterySpell2, r9)
+	fields.masterySpell1 = Reuse.maybe(reuse.masterySpell1, r8)
+	fields.masterySpell2 = Reuse.maybe(reuse.masterySpell2, r9)
 	return reuse
 end
 
@@ -6485,8 +6485,8 @@ function Wrappers.GetSpecializationInfoForSpecIDInto(
 	fields.role = r5
 	fields.recommended = r6
 	fields.allowedForBoost = r7
-	fields.masterySpell1 = Reuse.maybe(fields.masterySpell1, r8)
-	fields.masterySpell2 = Reuse.maybe(fields.masterySpell2, r9)
+	fields.masterySpell1 = Reuse.maybe(reuse.masterySpell1, r8)
+	fields.masterySpell2 = Reuse.maybe(reuse.masterySpell2, r9)
 	return reuse
 end
 
@@ -6902,7 +6902,7 @@ function Wrappers.GetTrainerServiceSkillReqInto(
 ): GetTrainerServiceSkillReqResults
 	local r1, r2, r3 = GetTrainerServiceSkillReq(index)
 	local fields = Reuse.fields(reuse)
-	fields.skillName = Reuse.maybe(fields.skillName, r1)
+	fields.skillName = Reuse.maybe(reuse.skillName, r1)
 	fields.skillLevel = r2
 	fields.hasReq = r3
 	return reuse
@@ -6979,9 +6979,9 @@ function Wrappers.GetUnitPowerBarStringsInto(
 ): GetUnitPowerBarStringsResults
 	local r1, r2, r3 = GetUnitPowerBarStrings(unitToken)
 	local fields = Reuse.fields(reuse)
-	fields.name = Reuse.maybe(fields.name, r1)
-	fields.tooltip = Reuse.maybe(fields.tooltip, r2)
-	fields.cost = Reuse.maybe(fields.cost, r3)
+	fields.name = Reuse.maybe(reuse.name, r1)
+	fields.tooltip = Reuse.maybe(reuse.tooltip, r2)
+	fields.cost = Reuse.maybe(reuse.cost, r3)
 	return reuse
 end
 
@@ -7000,9 +7000,9 @@ function Wrappers.GetUnitPowerBarStringsByIDInto(
 ): GetUnitPowerBarStringsByIDResults
 	local r1, r2, r3 = GetUnitPowerBarStringsByID(barID)
 	local fields = Reuse.fields(reuse)
-	fields.name = Reuse.maybe(fields.name, r1)
-	fields.tooltip = Reuse.maybe(fields.tooltip, r2)
-	fields.cost = Reuse.maybe(fields.cost, r3)
+	fields.name = Reuse.maybe(reuse.name, r1)
+	fields.tooltip = Reuse.maybe(reuse.tooltip, r2)
+	fields.cost = Reuse.maybe(reuse.cost, r3)
 	return reuse
 end
 
@@ -7183,7 +7183,7 @@ function Wrappers.GetWorldPVPQueueStatusInto(
 	local r1, r2, r3, r4, r5, r6, r7 = GetWorldPVPQueueStatus(index)
 	local fields = Reuse.fields(reuse)
 	fields.status = r1
-	fields.mapName = Reuse.maybe(fields.mapName, r2)
+	fields.mapName = Reuse.maybe(reuse.mapName, r2)
 	fields.queueID = r3
 	fields.expireTime = r4
 	fields.averageWaitTime = r5
@@ -7368,7 +7368,7 @@ function Wrappers.JoinChannelByNameInto(
 	local r1, r2 = JoinChannelByName(channelName, password, frameID, hasVoice)
 	local fields = Reuse.fields(reuse)
 	fields.type = r1
-	fields.name = Reuse.maybe(fields.name, r2)
+	fields.name = Reuse.maybe(reuse.name, r2)
 	return reuse
 end
 
@@ -7619,8 +7619,8 @@ function Wrappers.SplitTextIntoHeaderAndNonHeaderInto(
 ): SplitTextIntoHeaderAndNonHeaderResults
 	local r1, r2 = SplitTextIntoHeaderAndNonHeader(text)
 	local fields = Reuse.fields(reuse)
-	fields.header = Reuse.maybe(fields.header, r1)
-	fields.nonHeader = Reuse.maybe(fields.nonHeader, r2)
+	fields.header = Reuse.maybe(reuse.header, r1)
+	fields.nonHeader = Reuse.maybe(reuse.nonHeader, r2)
 	return reuse
 end
 
@@ -7707,8 +7707,8 @@ function Wrappers.UnitAttackSpeedInto(reuse: UnitAttackSpeedResults, unit: UnitT
 	local r1, r2, r3 = UnitAttackSpeed(unit)
 	local fields = Reuse.fields(reuse)
 	fields.attackSpeed = r1
-	fields.offhandAttackSpeed = Reuse.maybe(fields.offhandAttackSpeed, r2)
-	fields.rangedAttackSpeed = Reuse.maybe(fields.rangedAttackSpeed, r3)
+	fields.offhandAttackSpeed = Reuse.maybe(reuse.offhandAttackSpeed, r2)
+	fields.rangedAttackSpeed = Reuse.maybe(reuse.rangedAttackSpeed, r3)
 	return reuse
 end
 
@@ -7777,9 +7777,9 @@ function Wrappers.UnitCastingInfoInto(
 	fields.endTimeMs = r5
 	fields.isTradeskill = r6
 	fields.castID = r7
-	fields.notInterruptible = Reuse.maybe(fields.notInterruptible, r8)
+	fields.notInterruptible = Reuse.maybe(reuse.notInterruptible, r8)
 	fields.castingSpellID = r9
-	fields.castBarID = Reuse.maybe(fields.castBarID, r10)
+	fields.castBarID = Reuse.maybe(reuse.castBarID, r10)
 	fields.delayTimeMs = r11
 	return reuse
 end
@@ -7824,11 +7824,11 @@ function Wrappers.UnitChannelInfoInto(
 	fields.startTimeMs = r4
 	fields.endTimeMs = r5
 	fields.isTradeskill = r6
-	fields.notInterruptible = Reuse.maybe(fields.notInterruptible, r7)
+	fields.notInterruptible = Reuse.maybe(reuse.notInterruptible, r7)
 	fields.spellID = r8
 	fields.isEmpowered = r9
 	fields.numEmpowerStages = r10
-	fields.castBarID = Reuse.maybe(fields.castBarID, r11)
+	fields.castBarID = Reuse.maybe(reuse.castBarID, r11)
 	return reuse
 end
 
@@ -8716,7 +8716,7 @@ end
 function Wrappers.gsub(
 	s: string | number,
 	pattern: string | number,
-	repl: string | number | { [any]: any } | ((...any) -> ...any),
+	repl: string | number | { [unknown]: unknown } | ((...unknown) -> ...unknown),
 	n: number?
 ): gsubResults
 	local r1, r2 = gsub(s, pattern, repl, n)
@@ -8730,7 +8730,7 @@ function Wrappers.gsubInto(
 	reuse: gsubResults,
 	s: string | number,
 	pattern: string | number,
-	repl: string | number | { [any]: any } | ((...any) -> ...any),
+	repl: string | number | { [unknown]: unknown } | ((...unknown) -> ...unknown),
 	n: number?
 ): gsubResults
 	local r1, r2 = gsub(s, pattern, repl, n)
@@ -8752,15 +8752,15 @@ function Wrappers.issecurevalueInto(reuse: issecurevalueResults, value: unknown)
 	local r1, r2 = issecurevalue(value)
 	local fields = Reuse.fields(reuse)
 	fields.isSecure = r1
-	fields.taint = Reuse.maybe(fields.taint, r2)
+	fields.taint = Reuse.maybe(reuse.taint, r2)
 	return reuse
 end
 
-function Wrappers.tIndexOf(tbl: { [any]: any }, item: unknown): Maybe<number>
+function Wrappers.tIndexOf(tbl: { [unknown]: unknown }, item: unknown): Maybe<number>
 	return Maybe.of(tIndexOf(tbl, item))
 end
 
-function Wrappers.tIndexOfInto(reuse: Maybe<number>, tbl: { [any]: any }, item: unknown): Maybe<number>
+function Wrappers.tIndexOfInto(reuse: Maybe<number>, tbl: { [unknown]: unknown }, item: unknown): Maybe<number>
 	return Reuse.maybe(reuse, tIndexOf(tbl, item))
 end
 

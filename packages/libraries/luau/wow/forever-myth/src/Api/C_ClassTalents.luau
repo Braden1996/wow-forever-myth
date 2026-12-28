@@ -55,7 +55,7 @@ function Wrappers.CanChangeTalentsInto(reuse: CanChangeTalentsResults): CanChang
 	local fields = Reuse.fields(reuse)
 	fields.canChange = r1
 	fields.canAdd = r2
-	fields.changeError = Reuse.maybe(fields.changeError, r3)
+	fields.changeError = Reuse.maybe(reuse.changeError, r3)
 	return reuse
 end
 
@@ -107,8 +107,8 @@ function Wrappers.GetHeroTalentSpecsForClassSpecInto(
 		return Maybe.nothing()
 	end
 	local fields = Reuse.fields(reuse)
-	fields.subTreeIDs = Reuse.maybe(fields.subTreeIDs, r1)
-	fields.requiredPlayerLevel = Reuse.maybe(fields.requiredPlayerLevel, r2)
+	fields.subTreeIDs = Reuse.maybe(reuse.subTreeIDs, r1)
+	fields.requiredPlayerLevel = Reuse.maybe(reuse.requiredPlayerLevel, r2)
 	return Reuse.just(reuse)
 end
 
@@ -133,8 +133,8 @@ function Wrappers.GetNextStarterBuildPurchaseInto(
 ): GetNextStarterBuildPurchaseResults
 	local r1, r2 = C_ClassTalents.GetNextStarterBuildPurchase()
 	local fields = Reuse.fields(reuse)
-	fields.nodeID = Reuse.maybe(fields.nodeID, r1)
-	fields.entryID = Reuse.maybe(fields.entryID, r2)
+	fields.nodeID = Reuse.maybe(reuse.nodeID, r1)
+	fields.entryID = Reuse.maybe(reuse.entryID, r2)
 	return reuse
 end
 
@@ -208,7 +208,7 @@ function Wrappers.LoadConfigInto(reuse: LoadConfigResults, configID: number, aut
 	local r1, r2, r3 = C_ClassTalents.LoadConfig(configID, autoApply)
 	local fields = Reuse.fields(reuse)
 	fields.result = r1
-	fields.changeError = Reuse.maybe(fields.changeError, r2)
+	fields.changeError = Reuse.maybe(reuse.changeError, r2)
 	fields.newLearnedNodeIDs = r3
 	return reuse
 end

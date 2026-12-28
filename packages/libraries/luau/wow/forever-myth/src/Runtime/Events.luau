@@ -20,8 +20,12 @@ local function uncheckedRead(read: unknown): (...unknown) -> unknown
 	return read :: (...unknown) -> unknown
 end
 
-local function uncheckedDeferred<T>(deferred: unknown): Task.Deferred<T, never>
-	return deferred :: Task.Deferred<T, never>
+local function uncheckedDeferred(deferred: unknown): Task.Deferred<unknown, never>
+	return deferred :: Task.Deferred<unknown, never>
+end
+
+local function uncheckedBurstDeferred(deferred: unknown): Task.Deferred<{ unknown }, never>
+	return deferred :: Task.Deferred<{ unknown }, never>
 end
 
 local function uncheckedBurstTask<T>(task: Task<{ unknown }, never>): Task<{ T }, never>
@@ -33,7 +37,7 @@ local function uncheckedTask<T>(task: Task<unknown, never>): Task<T, never>
 end
 
 local function nextAny(event: FrameEvent, read: (...unknown) -> unknown): Task<unknown, never>
-	local deferred = uncheckedDeferred<<unknown>>(Task.withResolvers())
+	local deferred = uncheckedDeferred(Task.withResolvers())
 	local unsubscribe: Listener.Unsubscribe
 	unsubscribe = Listener.subscribe(event, function(...: unknown)
 		unsubscribe()
@@ -43,7 +47,7 @@ local function nextAny(event: FrameEvent, read: (...unknown) -> unknown): Task<u
 end
 
 local function nextBurstAny(event: FrameEvent, seconds: number, read: (...unknown) -> unknown): Task<{ unknown }, never>
-	local deferred = uncheckedDeferred<<{ unknown }>>(Task.withResolvers())
+	local deferred = uncheckedBurstDeferred(Task.withResolvers())
 	local burst: { unknown } = {}
 	local count = 0
 	local unsubscribe: Listener.Unsubscribe

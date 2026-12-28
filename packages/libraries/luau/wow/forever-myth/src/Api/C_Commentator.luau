@@ -322,7 +322,7 @@ function Wrappers.GetInstanceInfoInto(
 	end
 	local fields = Reuse.fields(reuse)
 	fields.mapID = r1
-	fields.mapName = Reuse.maybe(fields.mapName, r2)
+	fields.mapName = Reuse.maybe(reuse.mapName, r2)
 	fields.status = r3
 	fields.instanceIDLow = r4
 	fields.instanceIDHigh = r5
@@ -772,7 +772,7 @@ function Wrappers.GetTrackedSpellsInto(
 		return Maybe.nothing()
 	end
 	local fields = Reuse.fields(reuse)
-	fields.spells = Reuse.maybe(fields.spells, r1)
+	fields.spells = Reuse.maybe(reuse.spells, r1)
 	fields.result = r2
 	return Reuse.just(reuse)
 end
@@ -801,7 +801,7 @@ function Wrappers.GetTrackedSpellsByUnitInto(
 		return Maybe.nothing()
 	end
 	local fields = Reuse.fields(reuse)
-	fields.spells = Reuse.maybe(fields.spells, r1)
+	fields.spells = Reuse.maybe(reuse.spells, r1)
 	fields.result = r2
 	return Reuse.just(reuse)
 end

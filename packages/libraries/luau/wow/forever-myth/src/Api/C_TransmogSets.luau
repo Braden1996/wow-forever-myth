@@ -66,8 +66,8 @@ end
 function Wrappers.GetCameraIDsInto(reuse: GetCameraIDsResults): GetCameraIDsResults
 	local r1, r2 = C_TransmogSets.GetCameraIDs()
 	local fields = Reuse.fields(reuse)
-	fields.detailsCameraID = Reuse.maybe(fields.detailsCameraID, r1)
-	fields.vendorCameraID = Reuse.maybe(fields.vendorCameraID, r2)
+	fields.detailsCameraID = Reuse.maybe(reuse.detailsCameraID, r1)
+	fields.vendorCameraID = Reuse.maybe(reuse.vendorCameraID, r2)
 	return reuse
 end
 

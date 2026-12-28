@@ -191,9 +191,9 @@ function Wrappers.GetAppearanceInfoInto(
 	fields.appearanceName = r2
 	fields.displayIndex = r3
 	fields.unlocked = r4
-	fields.failureDescription = Reuse.maybe(fields.failureDescription, r5)
+	fields.failureDescription = Reuse.maybe(reuse.failureDescription, r5)
 	fields.uiCameraID = r6
-	fields.altHandCameraID = Reuse.maybe(fields.altHandCameraID, r7)
+	fields.altHandCameraID = Reuse.maybe(reuse.altHandCameraID, r7)
 	fields.swatchColorR = r8
 	fields.swatchColorG = r9
 	fields.swatchColorB = r10
@@ -268,9 +268,9 @@ function Wrappers.GetAppearanceInfoByIDInto(
 	fields.appearanceName = r3
 	fields.displayIndex = r4
 	fields.unlocked = r5
-	fields.failureDescription = Reuse.maybe(fields.failureDescription, r6)
+	fields.failureDescription = Reuse.maybe(reuse.failureDescription, r6)
 	fields.uiCameraID = r7
-	fields.altHandCameraID = Reuse.maybe(fields.altHandCameraID, r8)
+	fields.altHandCameraID = Reuse.maybe(reuse.altHandCameraID, r8)
 	fields.swatchColorR = r9
 	fields.swatchColorG = r10
 	fields.swatchColorB = r11
@@ -368,7 +368,7 @@ function Wrappers.GetArtifactInfoInto(reuse: GetArtifactInfoResults): Maybe<GetA
 	end
 	local fields = Reuse.fields(reuse)
 	fields.itemID = r1
-	fields.altItemID = Reuse.maybe(fields.altItemID, r2)
+	fields.altItemID = Reuse.maybe(reuse.altItemID, r2)
 	fields.name = r3
 	fields.icon = r4
 	fields.xp = r5
@@ -376,8 +376,8 @@ function Wrappers.GetArtifactInfoInto(reuse: GetArtifactInfoResults): Maybe<GetA
 	fields.quality = r7
 	fields.artifactAppearanceID = r8
 	fields.appearanceModID = r9
-	fields.itemAppearanceID = Reuse.maybe(fields.itemAppearanceID, r10)
-	fields.altItemAppearanceID = Reuse.maybe(fields.altItemAppearanceID, r11)
+	fields.itemAppearanceID = Reuse.maybe(reuse.itemAppearanceID, r10)
+	fields.altItemAppearanceID = Reuse.maybe(reuse.altItemAppearanceID, r11)
 	fields.altOnTop = r12
 	fields.tier = r13
 	return Reuse.just(reuse)
@@ -485,7 +485,7 @@ function Wrappers.GetEquippedArtifactInfoInto(
 	end
 	local fields = Reuse.fields(reuse)
 	fields.itemID = r1
-	fields.altItemID = Reuse.maybe(fields.altItemID, r2)
+	fields.altItemID = Reuse.maybe(reuse.altItemID, r2)
 	fields.name = r3
 	fields.icon = r4
 	fields.xp = r5
@@ -493,8 +493,8 @@ function Wrappers.GetEquippedArtifactInfoInto(
 	fields.quality = r7
 	fields.artifactAppearanceID = r8
 	fields.appearanceModID = r9
-	fields.itemAppearanceID = Reuse.maybe(fields.itemAppearanceID, r10)
-	fields.altItemAppearanceID = Reuse.maybe(fields.altItemAppearanceID, r11)
+	fields.itemAppearanceID = Reuse.maybe(reuse.itemAppearanceID, r10)
+	fields.altItemAppearanceID = Reuse.maybe(reuse.altItemAppearanceID, r11)
 	fields.altOnTop = r12
 	fields.tier = r13
 	return Reuse.just(reuse)
@@ -725,7 +725,7 @@ function Wrappers.GetRespecArtifactInfoInto(reuse: GetRespecArtifactInfoResults)
 	end
 	local fields = Reuse.fields(reuse)
 	fields.itemID = r1
-	fields.altItemID = Reuse.maybe(fields.altItemID, r2)
+	fields.altItemID = Reuse.maybe(reuse.altItemID, r2)
 	fields.name = r3
 	fields.icon = r4
 	fields.xp = r5
@@ -733,8 +733,8 @@ function Wrappers.GetRespecArtifactInfoInto(reuse: GetRespecArtifactInfoResults)
 	fields.quality = r7
 	fields.artifactAppearanceID = r8
 	fields.appearanceModID = r9
-	fields.itemAppearanceID = Reuse.maybe(fields.itemAppearanceID, r10)
-	fields.altItemAppearanceID = Reuse.maybe(fields.altItemAppearanceID, r11)
+	fields.itemAppearanceID = Reuse.maybe(reuse.itemAppearanceID, r10)
+	fields.altItemAppearanceID = Reuse.maybe(reuse.altItemAppearanceID, r11)
 	fields.altOnTop = r12
 	fields.tier = r13
 	return Reuse.just(reuse)

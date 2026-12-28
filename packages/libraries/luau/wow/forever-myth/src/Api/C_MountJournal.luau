@@ -153,7 +153,7 @@ function Wrappers.GetDisplayedMountInfoInto(
 	fields.sourceType = r6
 	fields.isFavorite = r7
 	fields.isFactionSpecific = r8
-	fields.faction = Reuse.maybe(fields.faction, r9)
+	fields.faction = Reuse.maybe(reuse.faction, r9)
 	fields.shouldHideOnChar = r10
 	fields.isCollected = r11
 	fields.mountID = r12
@@ -188,7 +188,7 @@ function Wrappers.GetDisplayedMountInfoExtraInto(
 		return Maybe.nothing()
 	end
 	local fields = Reuse.fields(reuse)
-	fields.creatureDisplayInfoID = Reuse.maybe(fields.creatureDisplayInfoID, r1)
+	fields.creatureDisplayInfoID = Reuse.maybe(reuse.creatureDisplayInfoID, r1)
 	fields.description = r2
 	fields.source = r3
 	fields.isSelfMount = r4
@@ -305,7 +305,7 @@ function Wrappers.GetMountInfoByIDInto(reuse: GetMountInfoByIDResults, mountID: 
 	fields.sourceType = r6
 	fields.isFavorite = r7
 	fields.isFactionSpecific = r8
-	fields.faction = Reuse.maybe(fields.faction, r9)
+	fields.faction = Reuse.maybe(reuse.faction, r9)
 	fields.shouldHideOnChar = r10
 	fields.isCollected = r11
 	fields.mountID = r12
@@ -340,7 +340,7 @@ function Wrappers.GetMountInfoExtraByIDInto(
 		return Maybe.nothing()
 	end
 	local fields = Reuse.fields(reuse)
-	fields.creatureDisplayInfoID = Reuse.maybe(fields.creatureDisplayInfoID, r1)
+	fields.creatureDisplayInfoID = Reuse.maybe(reuse.creatureDisplayInfoID, r1)
 	fields.description = r2
 	fields.source = r3
 	fields.isSelfMount = r4

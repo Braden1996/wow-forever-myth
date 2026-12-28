@@ -17,7 +17,7 @@ export type GetBuildingInfoResults = {
 	read buildTime: string,
 	read needsPlan: boolean,
 	read isPrebuilt: boolean,
-	read possSpecs: { [any]: any },
+	read possSpecs: { [unknown]: unknown },
 	read upgrades: { number },
 	read canUpgrade: boolean,
 	read isMaxLevel: boolean,
@@ -220,7 +220,7 @@ function Wrappers.GetFollowerAbilitiesInto(
 	local r1, r2 = C_Garrison.GetFollowerAbilities(followerID)
 	local fields = Reuse.fields(reuse)
 	fields.abilities = r1
-	fields.extraAbilities = Reuse.maybe(fields.extraAbilities, r2)
+	fields.extraAbilities = Reuse.maybe(reuse.extraAbilities, r2)
 	return reuse
 end
 
@@ -249,7 +249,7 @@ function Wrappers.GetFollowerAutoCombatSpellsInto(
 	end
 	local fields = Reuse.fields(reuse)
 	fields.autoCombatSpells = r1
-	fields.autoCombatAutoAttack = Reuse.maybe(fields.autoCombatAutoAttack, r2)
+	fields.autoCombatAutoAttack = Reuse.maybe(reuse.autoCombatAutoAttack, r2)
 	return Reuse.just(reuse)
 end
 
@@ -300,10 +300,10 @@ function Wrappers.GetGarrisonInfoInto(
 ): GetGarrisonInfoResults
 	local r1, r2, r3, r4 = C_Garrison.GetGarrisonInfo(garrisonType)
 	local fields = Reuse.fields(reuse)
-	fields.garrisonLevel = Reuse.maybe(fields.garrisonLevel, r1)
-	fields.mapTexture = Reuse.maybe(fields.mapTexture, r2)
-	fields.townHallX = Reuse.maybe(fields.townHallX, r3)
-	fields.townHallY = Reuse.maybe(fields.townHallY, r4)
+	fields.garrisonLevel = Reuse.maybe(reuse.garrisonLevel, r1)
+	fields.mapTexture = Reuse.maybe(reuse.mapTexture, r2)
+	fields.townHallX = Reuse.maybe(reuse.townHallX, r3)
+	fields.townHallY = Reuse.maybe(reuse.townHallY, r4)
 	return reuse
 end
 
@@ -533,7 +533,7 @@ function Wrappers.IsTalentConditionMetInto(
 	local r1, r2 = C_Garrison.IsTalentConditionMet(talentID)
 	local fields = Reuse.fields(reuse)
 	fields.isMet = r1
-	fields.failureString = Reuse.maybe(fields.failureString, r2)
+	fields.failureString = Reuse.maybe(reuse.failureString, r2)
 	return reuse
 end
 

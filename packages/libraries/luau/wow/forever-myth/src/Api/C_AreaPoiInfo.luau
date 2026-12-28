@@ -39,7 +39,7 @@ function Wrappers.IsAreaPOITimedInto(reuse: IsAreaPOITimedResults, areaPoiID: nu
 	local r1, r2 = C_AreaPoiInfo.IsAreaPOITimed(areaPoiID)
 	local fields = Reuse.fields(reuse)
 	fields.isTimed = r1
-	fields.hideTimerInTooltip = Reuse.maybe(fields.hideTimerInTooltip, r2)
+	fields.hideTimerInTooltip = Reuse.maybe(reuse.hideTimerInTooltip, r2)
 	return reuse
 end
 

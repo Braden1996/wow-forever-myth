@@ -43,8 +43,8 @@ function Wrappers.GetCurrentHouseExteriorTypeInto(
 ): GetCurrentHouseExteriorTypeResults
 	local r1, r2 = C_HouseExterior.GetCurrentHouseExteriorType()
 	local fields = Reuse.fields(reuse)
-	fields.houseExteriorTypeID = Reuse.maybe(fields.houseExteriorTypeID, r1)
-	fields.houseExteriorTypeName = Reuse.maybe(fields.houseExteriorTypeName, r2)
+	fields.houseExteriorTypeID = Reuse.maybe(reuse.houseExteriorTypeID, r1)
+	fields.houseExteriorTypeName = Reuse.maybe(reuse.houseExteriorTypeName, r2)
 	return reuse
 end
 
