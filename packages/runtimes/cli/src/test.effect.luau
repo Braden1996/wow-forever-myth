@@ -15,15 +15,18 @@ local BUNDLE = Bundle.output
 local SPECS = "tests/spec"
 
 local function uncheckedLib(value: unknown): Lib.Lib
-	return value :: any
+	assert(type(value) == "table", "expected the ForeverMyth library")
+	return value :: Lib.Lib
 end
 
 local function uncheckedRequire(path: string): unknown
-	return (require :: any)(path)
+	local load: (string) -> unknown = require
+	return load(path)
 end
 
 local function uncheckedSpec(value: unknown): Lib.Spec
-	return value :: any
+	assert(type(value) == "function", "expected a callable spec")
+	return value :: Lib.Spec
 end
 
 local function loadBundle(world: World.World): Lib.Lib

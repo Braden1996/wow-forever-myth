@@ -107,4 +107,4 @@ frame:SetScript("OnUpdate", function()
 end)
 ```
 
-Next: [Shapes](../../understanding/shapes/) explains which wrapper each function gets.
+Next: [Shapes](https://braden1996.github.io/wow-forever-myth/understanding/shapes/) explains which wrapper each function gets.

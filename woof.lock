@@ -4,13 +4,13 @@
 version = 1
 
 [[package]]
-id = "github:Braden1996/luau-true-myth@v0.2.1:luau-true-myth-0.2.1.zip"
+id = "github:Braden1996/luau-true-myth@v0.2.2:luau-true-myth-0.2.2.zip"
 alias = "truemyth"
 kind = "library"
 target = "luau"
 direct = true
 dev = false
-tree_sha256 = "cfd116e859e4bfc973a974e68f751af6fd8296480ae501db3fc469a8a5d06794"
+tree_sha256 = "ca1dbfafc2a2b8dfc645d089c32056c0c65dc3485c910812b4b876000f19901c"
 package_dir = "luau_packages/truemyth"
 alias_target = "luau_packages/truemyth/src"
 subpath = "src"
@@ -19,23 +19,23 @@ entry = "src/TrueMyth.luau"
 [package.source]
 type = "github"
 repo = "Braden1996/luau-true-myth"
-tag = "v0.2.1"
-asset = "luau-true-myth-0.2.1.zip"
+tag = "v0.2.2"
+asset = "luau-true-myth-0.2.2.zip"
 strip_prefix = false
 
 [[package.artifacts]]
-filename = "luau-true-myth-0.2.1.zip"
-url = "https://github.com/Braden1996/luau-true-myth/releases/download/v0.2.1/luau-true-myth-0.2.1.zip"
-sha256 = "c1f2e58af946a17d7f55a2f6e801ee4f3e69015bb7840c1a90054fc511d5af61"
+filename = "luau-true-myth-0.2.2.zip"
+url = "https://github.com/Braden1996/luau-true-myth/releases/download/v0.2.2/luau-true-myth-0.2.2.zip"
+sha256 = "df180a87816e2e3679cd6170930006e0507c585f9333765d8dab69f8eca39181"
 
 [[package]]
-id = "github:Braden1996/wow-forever-luau-types@v0.7.2:wow-forever-luau-types-0.7.2.zip"
+id = "github:Braden1996/wow-forever-luau-types@v0.7.3:wow-forever-luau-types-0.7.3.zip"
 alias = "wow-types"
 kind = "types"
 target = "wow"
 direct = true
 dev = false
-tree_sha256 = "e8e2f7c67bc21510954080735c241a93cb987c6a759aa168e5ca1b71aec23129"
+tree_sha256 = "b705083c187496c0356668d45da904a65c9aaf85d3d26289a765f72bee81181f"
 package_dir = "luau_packages/wow-types"
 alias_target = "luau_packages/wow-types"
 definitions = ["wow-forever.d.luau"]
@@ -43,11 +43,11 @@ definitions = ["wow-forever.d.luau"]
 [package.source]
 type = "github"
 repo = "Braden1996/wow-forever-luau-types"
-tag = "v0.7.2"
-asset = "wow-forever-luau-types-0.7.2.zip"
+tag = "v0.7.3"
+asset = "wow-forever-luau-types-0.7.3.zip"
 strip_prefix = false
 
 [[package.artifacts]]
-filename = "wow-forever-luau-types-0.7.2.zip"
-url = "https://github.com/Braden1996/wow-forever-luau-types/releases/download/v0.7.2/wow-forever-luau-types-0.7.2.zip"
-sha256 = "c573c9c71e8f81c4b86c8fd2dbe44cad27f3b3686f465351f3c68abc298643f0"
+filename = "wow-forever-luau-types-0.7.3.zip"
+url = "https://github.com/Braden1996/wow-forever-luau-types/releases/download/v0.7.3/wow-forever-luau-types-0.7.3.zip"
+sha256 = "98dba2dad1e06c2260c4e07b6a78177e72108e3e46022eadb4d833ffa5524e8f"

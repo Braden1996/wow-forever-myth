@@ -1,10 +1,13 @@
 --!strict
 local ShapeFile = require("../../../../../packages/libraries/luau/pure/generator/src/ShapeFile")
 
+local Lib = require("./Lib")
+local World = require("./World")
+
 type Shape = ShapeFile.Shape
 
 export type Call = { received: { unknown }, returns: { unknown }, count: number }
-export type Target = { wrappers: { [string]: any }, name: string, method: boolean, key: string }
+export type Target = { wrappers: Lib.Modules, name: string, method: boolean, key: string }
 
 local Fakes = {}
 
@@ -27,22 +30,22 @@ function Fakes.values(shape: Shape, tag: string): { unknown }
 	return out
 end
 
-function Fakes.raw(call: Call, method: boolean): (...any) -> ...any
+function Fakes.raw(call: Call, method: boolean): (...unknown) -> ...unknown
 	if method then
-		return function(_self: unknown, ...: any): ...any
+		return function(_self: unknown, ...: unknown): ...unknown
 			call.received = { ... }
 			call.count += 1
 			return unpack(call.returns, 1, 32)
 		end
 	end
-	return function(...: any): ...any
+	return function(...: unknown): ...unknown
 		call.received = { ... }
 		call.count += 1
 		return unpack(call.returns, 1, 32)
 	end
 end
 
-function Fakes.target(lib: { Api: { [string]: any }, Widgets: { [string]: any } }, key: string, method: boolean): Target
+function Fakes.target(lib: Lib.Lib, key: string, method: boolean): Target
 	local separator = if method then ":" else "."
 	local at = string.find(key, separator, 1, true)
 	if at == nil then
@@ -50,10 +53,12 @@ function Fakes.target(lib: { Api: { [string]: any }, Widgets: { [string]: any } 
 	end
 	local module, name = string.sub(key, 1, at - 1), string.sub(key, at + 1)
 	local folder = if method then lib.Widgets else lib.Api
-	return { wrappers = folder[module], name = name, method = method, key = key }
+	local wrappers = folder[module]
+	assert(type(wrappers) == "table", "missing module " .. module)
+	return { wrappers = wrappers :: Lib.Modules, name = name, method = method, key = key }
 end
 
-function Fakes.install(world: any, target: Target, call: Call): { unknown }
+function Fakes.install(world: World.World, target: Target, call: Call): { unknown }
 	local raw = Fakes.raw(call, target.method)
 	if target.method then
 		return { { [target.name] = raw } }
@@ -62,7 +67,7 @@ function Fakes.install(world: any, target: Target, call: Call): { unknown }
 	return {}
 end
 
-function Fakes.invoke(target: Target, suffix: string, prefix: { unknown }, arguments: { unknown }): any
+function Fakes.invoke(target: Target, suffix: string, prefix: { unknown }, arguments: { unknown }): unknown
 	local all: { unknown } = {}
 	for _, value in ipairs(prefix) do
 		table.insert(all, value)
@@ -70,7 +75,10 @@ function Fakes.invoke(target: Target, suffix: string, prefix: { unknown }, argum
 	for _, a in ipairs(arguments) do
 		table.insert(all, a)
 	end
-	return target.wrappers[target.name .. suffix](unpack(all))
+	local wrapper = target.wrappers[target.name .. suffix]
+	assert(type(wrapper) == "function", "missing wrapper " .. target.key .. suffix)
+	local invoke = wrapper :: (...unknown) -> unknown
+	return invoke(unpack(all))
 end
 
 return Fakes

@@ -4,7 +4,7 @@ import { describe, expect, test } from "bun:test";
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 
-import { countKinds, facts, overrideKeys, wrappedCount } from "./facts.ts";
+import { countKinds, facts as getFacts, overrideKeys, wrappedCount } from "./facts.ts";
 import { LIBRARY_SOURCE } from "./paths.ts";
 
 describe("countKinds", () => {
@@ -42,6 +42,7 @@ describe("the site's facts", () => {
       )
       .flatMap((source) => Array.from(source.matchAll(/^function Wrappers\.(\w+)\(/gmu), (match) => match[1] ?? ""))
       .filter((name) => !/(?:Into|Async)$/u.test(name));
+    const facts = getFacts();
     expect(facts.wrapped).toBe(plain.length + facts.overrides.callbacks);
     expect(facts.reviewed).toBe(facts.overrides.results + facts.overrides.loads + facts.overrides.callbacks);
   });

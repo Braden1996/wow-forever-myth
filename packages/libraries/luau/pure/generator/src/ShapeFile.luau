@@ -32,7 +32,7 @@ export type ShapeFile = { functions: { [string]: Shape }, widgetMethods: { [stri
 local ShapeFile = {}
 
 local function uncheckedShapeFile(decoded: unknown): ShapeFile
-	return decoded :: any
+	return decoded :: ShapeFile
 end
 
 local function isTable(value: unknown): boolean

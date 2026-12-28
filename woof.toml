@@ -1,6 +1,6 @@
 [package]
 name = "wow-forever-myth"
-version = "0.6.1"
+version = "0.6.2"
 kind = "library"
 target = "wow"
 entry = "packages/libraries/luau/wow/forever-myth/src/ForeverMyth.luau"
@@ -9,5 +9,5 @@ entry = "packages/libraries/luau/wow/forever-myth/src/ForeverMyth.luau"
 sync = true
 
 [dependencies]
-truemyth = { github = "Braden1996/luau-true-myth", tag = "v0.2.1", asset = "luau-true-myth-0.2.1.zip", subpath = "src" }
-wow-types = { github = "Braden1996/wow-forever-luau-types", tag = "v0.7.2", asset = "wow-forever-luau-types-0.7.2.zip" }
+truemyth = { github = "Braden1996/luau-true-myth", tag = "v0.2.2", asset = "luau-true-myth-0.2.2.zip", subpath = "src" }
+wow-types = { github = "Braden1996/wow-forever-luau-types", tag = "v0.7.3", asset = "wow-forever-luau-types-0.7.3.zip" }

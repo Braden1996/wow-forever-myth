@@ -2,25 +2,25 @@
 local Task = require("@truemyth/Task")
 
 type Task<T, E> = Task.Task<T, E>
-type Deferred = Task.Deferred<any, never>
-type Arguments = { count: number, values: { any } }
-type Run = (...any) -> any
+type Deferred = Task.Deferred<unknown, never>
+type Arguments = { count: number, values: { unknown } }
+type Run = (...unknown) -> unknown
 
 local Timing = {}
 
 local function uncheckedRun(run: unknown): Run
-	return run :: any
+	return run :: Run
 end
 
-local function uncheckedCaller<R, A...>(caller: (...any) -> Task<any, never>): (A...) -> Task<R, never>
-	return caller :: any
+local function uncheckedCaller<R, A...>(caller: (...unknown) -> Task<unknown, never>): (A...) -> Task<R, never>
+	return caller :: (A...) -> Task<R, never>
 end
 
 local function uncheckedDeferred(deferred: unknown): Deferred
-	return deferred :: any
+	return deferred :: Deferred
 end
 
-local function capture(...: any): Arguments
+local function capture(...: unknown): Arguments
 	return { count = select("#", ...), values = { ... } }
 end
 
@@ -31,11 +31,11 @@ local function settle(waiters: { Deferred }, run: Run, arguments: Arguments)
 	end
 end
 
-local function debounceAny(seconds: number, run: Run): (...any) -> Task<any, never>
+local function debounceAny(seconds: number, run: Run): (...unknown) -> Task<unknown, never>
 	local generation = 0
 	local waiters: { Deferred } = {}
 	local latest: Arguments = capture()
-	return function(...: any): Task<any, never>
+	return function(...: unknown): Task<unknown, never>
 		generation += 1
 		local scheduled = generation
 		latest = capture(...)
@@ -53,7 +53,7 @@ local function debounceAny(seconds: number, run: Run): (...any) -> Task<any, nev
 	end
 end
 
-local function throttleAny(seconds: number, run: Run): (...any) -> Task<any, never>
+local function throttleAny(seconds: number, run: Run): (...unknown) -> Task<unknown, never>
 	local cooling = false
 	local waiters: { Deferred } = {}
 	local latest: Arguments = capture()
@@ -67,7 +67,7 @@ local function throttleAny(seconds: number, run: Run): (...any) -> Task<any, nev
 		C_Timer.After(seconds, cooled)
 		settle(settling, run, latest)
 	end
-	return function(...: any): Task<any, never>
+	return function(...: unknown): Task<unknown, never>
 		local deferred = uncheckedDeferred(Task.withResolvers())
 		if cooling then
 			latest = capture(...)

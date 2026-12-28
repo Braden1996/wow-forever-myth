@@ -19,7 +19,7 @@ luau-true-myth ─────────────────────�
    names and nilability, its parameters, and whether it is protected.
 2. **Pinned inputs.** This repository pins that release, and the luau-true-myth release it builds on, in `woof.toml`
    and `woof.lock` by tag and SHA-256. `sgt install` (via Woof) downloads them and fails on any mismatch.
-3. **Overrides.** [`overrides/`](./overrides/) adds what the documentation cannot say. The generator checks every
+3. **Overrides.** [`overrides/`](https://braden1996.github.io/wow-forever-myth/project/overrides/) adds what the documentation cannot say. The generator checks every
    entry against the shapes before it uses it.
 4. **Generation.** The generator plans one module per namespace and per widget type and renders strict Luau. The
    generated files are committed, and CI fails if they differ from a fresh generation.
@@ -34,7 +34,7 @@ luau-true-myth ─────────────────────�
 ## This site
 
 The site is built with [Astro](https://astro.build) and [Starlight](https://starlight.astro.build). Its
-[API reference](../../reference/) is generated from `src/` by
+[API reference](https://braden1996.github.io/wow-forever-myth/reference/) is generated from `src/` by
 [starlight-luau](https://github.com/Braden1996/starlight-luau), from the types alone, one page per namespace and
 widget type. Examples marked as checked are type-checked at build time by
 [luau-web-checker](https://github.com/Braden1996/luau-web-checker) against the library and the pinned definitions; an

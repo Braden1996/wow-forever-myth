@@ -15,7 +15,7 @@ export type Spec<T> = {
 	read: () -> Maybe<T>,
 }
 
-type AnySpec = Spec<any>
+type AnySpec = Spec<unknown>
 type Settle = (success: boolean) -> ()
 
 local Loads = {}
@@ -24,15 +24,15 @@ local waiting: { [string]: { [number]: { Settle } } } = {}
 local listener: Frame? = nil
 
 local function uncheckedAnySpec(spec: unknown): AnySpec
-	return spec :: any
+	return spec :: AnySpec
 end
 
-local function uncheckedTask<T>(task: Task<any, LoadFailed>): Task<T, LoadFailed>
-	return task :: any
+local function uncheckedTask<T>(task: Task<unknown, LoadFailed>): Task<T, LoadFailed>
+	return task :: Task<T, LoadFailed>
 end
 
-local function uncheckedDeferred(deferred: unknown): Task.Deferred<any, LoadFailed>
-	return deferred :: any
+local function uncheckedDeferred(deferred: unknown): Task.Deferred<unknown, LoadFailed>
+	return deferred :: Task.Deferred<unknown, LoadFailed>
 end
 
 local function settleAll(event: string, key: unknown, success: unknown)
@@ -84,7 +84,7 @@ local function failure(spec: AnySpec): LoadFailed
 	return { kind = "LoadFailed", api = spec.api, key = spec.key }
 end
 
-local function loadAny(spec: AnySpec): Task<any, LoadFailed>
+local function loadAny(spec: AnySpec): Task<unknown, LoadFailed>
 	local cached = spec.read()
 	if cached.kind == "Just" then
 		return Task.resolve(cached.value)

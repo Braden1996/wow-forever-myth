@@ -83,12 +83,17 @@ function readFacts(): Facts {
   };
 }
 
-export const facts: Facts = readFacts();
+let cached: Facts | undefined;
+
+export function facts(): Facts {
+  cached ??= readFacts();
+  return cached;
+}
 
 export function formatCount(n: number): string {
   return n.toLocaleString("en-GB");
 }
 
 export function countOf(kind: string): string {
-  return formatCount(facts.kinds[kind] ?? 0);
+  return formatCount(facts().kinds[kind] ?? 0);
 }

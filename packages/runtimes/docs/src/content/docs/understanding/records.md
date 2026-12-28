@@ -62,4 +62,4 @@ local function describe(info: ItemWrappers.GetItemInfoResults): string
 end
 ```
 
-The [API reference](../../reference/) lists every record with its fields.
+The [API reference](https://braden1996.github.io/wow-forever-myth/reference/) lists every record with its fields.

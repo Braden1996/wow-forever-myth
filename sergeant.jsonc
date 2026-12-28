@@ -4,6 +4,7 @@
     "ts",
     "bun",
     "oxlint",
+    "syncpack",
     "astro",
     "luau",
     "lune",
@@ -14,13 +15,43 @@
     "lychee",
     "secrets",
   ],
-  "packages": ["packages/libraries/*/*/*", "packages/runtimes/*"],
+  "workspace": {
+    "packages": ["packages/libraries/*/*/*", "packages/runtimes/*"],
+    "outside": [
+      {
+        "files": ["tests/pass/*.luau", "tests/fail/*.luau"],
+        "reason": "check.fixtures runs luau-lsp on each example and compares each negative case with its expected diagnostics.",
+      },
+      {
+        "files": ["tests/spec/*.spec.luau"],
+        "reason": "check.bundle-specs runs these specs in a simulated WoW environment against the freshly verified bundle.",
+      },
+    ],
+  },
+  "lint": { "warnings": "error" },
+  "typescript": { "typeAwareLint": true },
+  "luau": { "strictLints": true, "forbidLuauStdlib": true },
   "unused": {
     "enabled": true,
-    "rules": { "testOnly": "error", "devOnly": "error" },
+    // Starlight loads its overrides by path from astro.config.ts.
+    "entries": ["packages/runtimes/docs/src/components/starlight/footer.astro"],
+    "rules": {
+      "dependencies": "error",
+      "units": "error",
+      "testOnly": "error",
+      "devOnly": "error",
+      "declarations": "error",
+      "members": "error",
+      "subsystems": "error",
+    },
   },
   "boundaries": {
     "noUnitCycles": true,
+    "enforcePublishable": true,
+    "layers": [
+      ["@wow-forever-myth/generator", "@wow-forever-myth/forever-myth"],
+      ["@wow-forever-myth/cli", "@wow-forever-myth/wow-bundle", "@wow-forever-myth/docs"],
+    ],
   },
   "tasks": {
     "bundle": {
@@ -41,9 +72,6 @@
     },
   },
   "manager": "bun",
-  "cache": {
-    "untrackable": "degrade",
-  },
   "check": {
     "fresh": {
       "run": ["lune", "run", "packages/runtimes/cli/src/main", "--check"],

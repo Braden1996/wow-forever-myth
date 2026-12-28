@@ -5,6 +5,13 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [0.6.2] - 2026-12-28
+
+### Changed
+
+- Update True Myth to 0.2.2 and WoW Forever types to 0.7.3. Build and check the bundle with Woof 0.3.7 and Sergeant 0.34.1.
+- Check the runtime and documentation with stricter Luau, TypeScript and workspace dependency rules.
+
 ## [0.6.1] - 2026-12-18
 
 ### Changed

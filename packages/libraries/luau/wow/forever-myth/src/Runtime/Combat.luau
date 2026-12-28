@@ -8,7 +8,7 @@ type Task<T, E> = Task.Task<T, E>
 local Combat = {}
 
 local function uncheckedDeferred(deferred: unknown): Task.Deferred<nil, never>
-	return deferred :: any
+	return deferred :: Task.Deferred<nil, never>
 end
 
 function Combat.outOfCombat(): Task<nil, never>

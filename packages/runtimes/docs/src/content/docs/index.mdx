@@ -49,9 +49,9 @@ import { countOf, facts, formatCount } from "../../lib/facts.ts";
 </CardGrid>
 
 <div class="wow-shapes">
-  <Badge>{formatCount(facts.wrapped)} APIs wrapped</Badge>
-  <Badge>{formatCount(facts.modules)} modules</Badge>
-  <Badge>{formatCount(facts.reviewed)} reviewed overrides</Badge>
+  <Badge>{formatCount(facts().wrapped)} APIs wrapped</Badge>
+  <Badge>{formatCount(facts().modules)} modules</Badge>
+  <Badge>{formatCount(facts().reviewed)} reviewed overrides</Badge>
   <Badge>{countOf("protected")} protected, never wrapped</Badge>
 </div>
 
